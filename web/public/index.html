@@ -244,6 +244,9 @@ details.rb[open] summary::after{content:"\2212"}
 .appsb{display:flex;justify-content:center;padding:10px 16px;background:linear-gradient(90deg,#2a1d4a,#4b2f8a,#2a1d4a);font-size:13px;color:#e6dcff;text-align:center}
 .appsb b{color:#fff;font-weight:600}
 .appsb:hover b{text-decoration:underline}
+.demol{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:11px 18px;border-radius:999px;border:1px solid #5a3fa0;background:#1d1535;color:#e6dcff;font-weight:600;font-size:15px}
+.demol:hover{background:#2a1d4a}
+.demol small{color:#B58CFF;font-weight:500}
 </style>
 </head>
 <body>
@@ -272,6 +275,7 @@ details.rb[open] summary::after{content:"\2212"}
 <section class="dest" id="destinos">
 <h2>Mirá cómo queda en tu rubro</h2>
 <p class="sub">Abrí tu destino y fijate qué líneas aplican a tu negocio, con un ejemplo de cómo se ve.</p>
+<a class="demol" id="demolink" href="https://demo.conurbia.ar" target="_blank" rel="noopener">▶ Probá la demo de la app en tu rubro <small>· 15 días</small></a>
 <div id="dlist"></div>
 </section>
 
@@ -687,6 +691,7 @@ document.addEventListener("click",ev=>{
  const a=ev.target.closest("a,button");if(!a)return;
  const href=a.getAttribute("href")||"";
  if(href.indexOf("wa.me")>-1){const m=decodeURIComponent(href.split("text=")[1]||"");trk("wsp",{l:a.id||a.textContent.trim().slice(0,40),m:m.slice(0,70)});}
+ else if(a.id==="demolink")trk("demo",{l:"demo"});
  else if(a.id==="pagar")trk("pagar",{m:sel.b!==null?MODOS[sel.b]:"",l:sel.l!==null?LINEAS[sel.l]:""});
  else if(a.classList.contains("lrow"))trk("ver_linea",{l:a.dataset.i,r:a.dataset.r});
  else if(a.classList.contains("cell"))trk("elige_modo",{l:LINEAS[+a.dataset.l],m:MODOS[+a.dataset.b]});
