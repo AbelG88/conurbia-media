@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conurbia.ar - Subite al bondi de la IA</title>
+<meta name="description" content="Decinos a dónde vas y te llevamos. Guías, asesoría y automatización con IA para tu negocio.">
+<link rel="canonical" href="https://conurbia.ar/">
+<meta name="theme-color" content="#0F0F10">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F0F10'/%3E%3Ctext x='32' y='43' font-size='34' font-weight='700' text-anchor='middle' fill='%23B58CFF' font-family='Arial,sans-serif'%3Ec.%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Conurbia.ar">
+<meta property="og:url" content="https://conurbia.ar/">
+<meta property="og:title" content="Conurbia.ar - Subite al bondi de la IA">
+<meta property="og:description" content="Decinos a dónde vas y te llevamos. Guías, asesoría y automatización con IA para tu negocio.">
+<meta property="og:image" content="https://conurbia.ar/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://conurbia.ar/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0F0F10;--card:#161618;--line:#26262A;--text:#F2F2F0;--muted:#A9A9A5;--violet:#B58CFF;--green:#1FB95A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
+.logo span{color:var(--violet)}
+.navlinks{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--muted)}
+.btn{display:inline-block;border-radius:10px;padding:13px 20px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-green{background:var(--green);color:#0B0B0C}
+.btn-ghost{border-color:#3A3A3F;color:var(--text);background:none}
+.btn-off{background:#2a2a2e;color:#A9A9A5}
+.btn-dark{background:#0B0B0C;color:#fff}
+.hero{padding:40px 0 32px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.eyebrow{font-size:13px;font-weight:600;color:var(--violet);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02;font-weight:700;margin-top:14px}
+.lead{font-size:18px;color:var(--muted);margin:0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.grid{min-width:860px}
+.hd,.row{display:grid;grid-template-columns:minmax(230px,1.5fr) 140px 150px 150px 210px;gap:12px;align-items:center;padding:0 24px}
+.hd{padding-top:16px;padding-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.08em;color:#8E8E8A}
+.hd small{display:block;font-weight:500;letter-spacing:.04em;color:#6f6f6b}
+.row{min-height:64px;border-top:1px solid #222226}
+.row.act{background:#171320}
+.dot{width:12px;height:12px;border-radius:50%}
+.nm{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600}
+.tm{font-size:13px;color:var(--muted)}
+.cell{height:44px;border-radius:10px;border:1px solid var(--line);background:#1b1b1e;color:var(--text);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.cell:hover{border-color:#5a5a62}
+.cell[aria-pressed=true]{border-color:var(--violet);background:#2a2040;color:#fff}
+.sel{height:44px;border-radius:10px;border:1px solid var(--line);background:#1b1b1e;color:var(--text);font:inherit;font-size:14px;padding:0 10px;width:100%}
+.sel:focus,.cell:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+.ticket{position:sticky;bottom:16px;z-index:5;margin-top:24px;background:var(--card);border:1px dashed #4A4A50;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ticket .t{font-size:12px;letter-spacing:.1em;color:var(--violet);font-weight:600}
+.ticket .r{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin-top:4px}
+.tbtns{display:flex;gap:12px;flex-wrap:wrap}
+.larga{margin-top:56px;border-radius:20px;background:var(--green);color:#0B0B0C;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.larga h2{font-size:30px}
+.larga p{margin:8px 0 0;max-width:560px}
+footer{padding:48px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.dest{margin-top:56px}
+.dest h2{font-size:28px}
+.dest .sub{color:var(--muted);margin:6px 0 20px;font-size:15px}
+details.rb{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.rb[open]{border-color:var(--violet)}
+details.rb summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600}
+details.rb summary::-webkit-details-marker{display:none}
+details.rb summary>span:first-child{flex:1;min-width:0}
+details.rb summary .cnt{font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:var(--muted);width:72px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
+details.rb summary::after{content:"+";font-size:24px;line-height:1;color:var(--violet);margin-left:0;width:24px;text-align:center;flex:none}
+details.rb[open] summary::after{content:"\2212"}
+.rbody{padding:4px 24px 24px}
+.rintro{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px;color:var(--muted);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lc{background:#111113;border:1px solid var(--line);border-radius:14px;padding:18px}
+.lc .ln{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--violet)}
+.lc h3{font-size:18px;margin:4px 0 4px}
+.lc p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.ex{background:#0c0c0d;border:1px dashed #34343a;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.ex .tg{font-size:11px;font-weight:600;letter-spacing:.08em;color:#8E8E8A}
+.b{max-width:88%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4}
+.b.in{align-self:flex-start;background:#222226}
+.b.out{align-self:flex-end;background:#12331F;color:#DFF7E8}
+.ln2{font-size:14px;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #222226;padding:4px 0}
+.ln2 b{font-weight:600}
+.ln2 span{color:var(--muted)}
+.hdl{font-size:13px;font-weight:600;color:var(--violet);margin-top:4px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}details.rb summary{padding:16px}.rbody{padding:4px 16px 20px}}
+.lrow{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:#111113;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:8px;color:var(--text);font:inherit;cursor:pointer}
+.lrow:hover{border-color:#5a5a62}
+.lrow b{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;display:block}
+.lrow span.q{font-size:13px;color:var(--muted)}
+.lrow .go{color:var(--violet);font-size:13px;font-weight:600;white-space:nowrap}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:32px 16px}
+.ov.on{display:flex}
+.md{background:var(--card);border:1px solid #34343a;border-radius:20px;width:100%;max-width:880px;position:relative}
+.mh{padding:24px 28px 8px;padding-right:64px}
+.mh .eb{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--violet)}
+.mh h2{font-size:28px;margin-top:4px}
+.mx{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid #3A3A3F;background:#1b1b1e;color:var(--text);font-size:20px;cursor:pointer}
+.mb{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding:16px 28px 24px}
+.sec{margin-bottom:20px}
+.sec h4{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;color:#8E8E8A}
+.sec p{margin:0;font-size:16px}
+.st{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;font-size:15px}
+.st i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--violet);color:#0F0F10;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{padding-left:24px;position:relative;margin-bottom:8px;font-size:15px}
+.ck li::before{content:"";position:absolute;left:4px;top:7px;width:10px;height:6px;border-left:2px solid #4FDB88;border-bottom:2px solid #4FDB88;transform:rotate(-45deg)}
+.ph{background:#0c0c0d;border:1px solid #34343a;border-radius:28px;padding:10px;align-self:start}
+.pt{background:#1d2a25;border-radius:18px 18px 0 0;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:#B58CFF;color:#0F0F10;display:grid;place-items:center;font-weight:700}
+.pt b{display:block;font-size:14px}
+.pt span{font-size:12px;color:#9fb9ad}
+.pbody{background:#0b141a;border-radius:0 0 18px 18px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:260px}
+.pbody .b{max-width:90%}
+.pbody .tm2{display:block;font-size:10px;color:#8E8E8A;text-align:right;margin-top:2px}
+.pbody .ln2{padding:6px 2px}
+.mf{border-top:1px solid #26262A;padding:18px 28px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;border:1px solid #34343a;border-radius:999px;padding:6px 12px;color:var(--muted)}
+.chip b{color:var(--text);font-weight:600}
+@media(max-width:820px){.mb{grid-template-columns:1fr;padding:16px}.mh{padding:20px 16px 8px;padding-right:60px}.mf{padding:16px}.ov{padding:12px 8px}}
+.shot{align-self:start;width:100%}
+.shot .tg2{font-size:11px;font-weight:600;letter-spacing:.08em;color:#8E8E8A;margin:0 0 8px}
+.scr{border-radius:22px;overflow:hidden;border:1px solid #34343a;background:#0b141a;font-size:14px;color:#E9EDEF}
+.wh{background:#1F2C34;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.wh .av{width:36px;height:36px;font-size:15px}
+.wh b{display:block;font-size:14px;font-weight:600}
+.wh small{font-size:11px;color:#8696A0}
+.wb{padding:12px 10px;display:flex;flex-direction:column;gap:6px;background:#0B141A;min-height:250px}
+.wm{max-width:86%;padding:6px 9px 4px;border-radius:9px;font-size:13.5px;line-height:1.35;position:relative}
+.wm.in{align-self:flex-start;background:#202C33;border-top-left-radius:2px}
+.wm.out{align-self:flex-end;background:#005C4B;border-top-right-radius:2px}
+.wm .tt{display:block;text-align:right;font-size:10px;color:#8FA1A8;margin-top:1px}
+.wm.out .tt{color:#9CC9BD}
+.wm .tk{color:#53BDEB;margin-left:3px}
+.wq{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.wq span{flex:1;text-align:center;font-size:12px;color:#53BDEB;background:#0b2a2e;border-radius:6px;padding:6px 4px;font-weight:600}
+.pay{background:#0b3d33;border-radius:8px;padding:8px 10px;margin-top:6px}
+.pay small{display:block;color:#9CC9BD;font-size:11px}
+.pay b{font-size:20px;display:block;margin:2px 0 6px}
+.pay span{display:block;text-align:center;background:#25D366;color:#06281a;font-weight:700;border-radius:6px;padding:7px;font-size:13px}
+.wtag{align-self:flex-end;font-size:10px;color:#8FA1A8;margin:-2px 4px 0}
+.wi{background:#1F2C34;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.wi div{flex:1;background:#2A3942;border-radius:18px;padding:8px 14px;color:#8696A0;font-size:13px}
+.wi i{width:34px;height:34px;border-radius:50%;background:#00A884;display:block}
+.qrs{background:#111B21;padding:6px 10px;border-top:1px solid #222D34}
+.qrs div{font-size:12px;padding:5px 0;color:#C9D1D5;display:flex;gap:8px}
+.qrs b{color:#00A884;font-weight:600}
+.bz{background:#0B141A}
+.bz .top{background:#1F2C34;padding:22px 14px 14px;text-align:center}
+.bz .big{width:72px;height:72px;border-radius:50%;background:#C8643F;display:grid;place-items:center;font-size:30px;font-weight:700;margin:0 auto 8px;color:#fff;font-family:'Space Grotesk',sans-serif}
+.bz .top b{font-size:18px;display:block}
+.bz .top small{color:#8696A0;font-size:12px}
+.bz .ok{display:inline-block;margin-top:6px;font-size:11px;color:#53BDEB}
+.bz .rw{padding:10px 14px;border-top:1px solid #1d2830;font-size:13px}
+.bz .rw small{display:block;color:#8696A0;font-size:11px;margin-bottom:2px}
+.bz .cat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 14px 12px}
+.bz .cat div{aspect-ratio:1;border-radius:8px;display:flex;align-items:flex-end;padding:5px;font-size:10px;font-weight:600;color:#fff}
+.pl{background:#F6EFE6;color:#2B2220;border-radius:6px;padding:26px 24px 22px;font-family:'Space Grotesk',sans-serif;border:1px solid #34343a}
+.pl .br{text-align:center;border-bottom:2px solid #2B2220;padding-bottom:12px;margin-bottom:12px}
+.pl .br b{font-size:26px;letter-spacing:.14em;display:block}
+.pl .br span{font-size:11px;letter-spacing:.3em;color:#C8643F;font-weight:600}
+.pl h5{margin:14px 0 4px;font-size:12px;letter-spacing:.22em;color:#C8643F}
+.pl .it{display:flex;align-items:baseline;gap:6px;font-size:14px;margin:5px 0}
+.pl .it i{flex:1;border-bottom:1.5px dotted #9b8a7c;transform:translateY(-3px)}
+.pl .it b{font-weight:700}
+.pl .ft{margin-top:16px;padding-top:10px;border-top:2px solid #2B2220;text-align:center;font-size:11px;letter-spacing:.08em}
+.ig{background:#000;border-radius:14px;border:1px solid #34343a;overflow:hidden;color:#fff}
+.ig .ih{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px;font-weight:600}
+.ig .ia{width:30px;height:30px;border-radius:50%;background:#C8643F;display:grid;place-items:center;font-size:13px;border:2px solid #E1306C}
+.ig .ac{display:flex;gap:14px;padding:10px 12px 4px}
+.ig .tx{padding:0 12px 12px;font-size:13px;line-height:1.4}
+.ig .tx small{color:#8E8E8A;display:block;margin-top:4px}
+.ag{background:#fff;color:#1b1b1e;border-radius:22px;overflow:hidden;border:1px solid #34343a}
+.ag .hd2{padding:14px 16px 8px}
+.ag .hd2 b{font-size:16px;display:block}
+.ag .hd2 small{color:#6b6b72;font-size:12px}
+.ag .dy{display:flex;justify-content:space-between;padding:4px 16px 10px;font-size:11px;color:#6b6b72;text-align:center}
+.ag .dy div{width:34px;padding:4px 0;border-radius:10px}
+.ag .dy .on2{background:#C8643F;color:#fff;font-weight:700}
+.ag .dy b{display:block;font-size:14px}
+.ag .gr{position:relative;height:264px;margin:0 16px;border-top:1px solid #eee}
+.ag .hr{position:absolute;left:0;right:0;border-top:1px solid #eee;font-size:10px;color:#9a9aa2;padding-top:2px}
+.ag .bk{position:absolute;left:40px;right:0;border-radius:8px;padding:6px 8px;font-size:12px;color:#fff;line-height:1.25}
+.ag .bk small{display:block;opacity:.85;font-size:10.5px}
+.ag .fr{border:1.5px dashed #c9c9d1;color:#8a8a92;background:#fafafa;display:flex;align-items:center}
+.ag .nw{margin:10px 16px 14px;background:#2B2220;color:#fff;text-align:center;border-radius:12px;padding:10px;font-size:13px;font-weight:600}
+.fc{background:#fff;color:#1b1b1e;border-radius:18px;padding:16px;border:1px solid #34343a}
+.fc .t1{display:flex;align-items:center;gap:12px}
+.fc .t1 .av2{width:46px;height:46px;border-radius:50%;background:#C8643F;color:#fff;display:grid;place-items:center;font-weight:700}
+.fc .t1 b{font-size:16px;display:block}
+.fc .t1 small{color:#6b6b72;font-size:12px}
+.fc .tgs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.fc .tgs span{font-size:11px;background:#F6EFE6;color:#8a4a2e;border-radius:999px;padding:3px 9px;font-weight:600}
+.fc .kv{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid #eee}
+.fc .kv span{color:#6b6b72}
+.pdr{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #eee}
+.pda{width:34px;height:34px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.pdt{flex:1;min-width:0}.pdt b{display:block;font-size:14px}.pdt small{color:#6b6b72;font-size:12px}
+.pdc{font-size:11px;font-weight:600;background:#F1EFE8;color:#444441;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.cw{background:#fff;color:#1b1b1e;border-radius:18px;overflow:hidden;border:1px solid #34343a}
+.cwh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #eee}
+.cwh span{font-size:12px;color:#6b6b72}
+.cwg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.cwt{border:1px solid #eee;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.cwi{aspect-ratio:1.3;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:26px;font-weight:700;margin-bottom:4px}
+.cwt b{font-size:13px}.cwt span{font-size:13px;color:#6b6b72}
+.cwt em{font-style:normal;font-size:12px;font-weight:700;color:#0F6E56;margin-top:2px}
+.cwb{margin:0 12px 12px;background:#25D366;color:#06281a;text-align:center;font-weight:700;border-radius:10px;padding:10px;font-size:13px}
+.cwa{margin:0 12px 12px;background:#FFF4D6;color:#633806;border-radius:10px;padding:8px 12px;font-size:13px}
+.cwa small{display:block;font-size:10px;letter-spacing:.08em;font-weight:700}
+.igl{display:inline-flex;align-items:center;gap:8px;color:var(--violet);border:1px solid var(--violet);border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600;font-size:14px;transition:background .15s,color .15s}
+.igl:hover{background:var(--violet);color:#0F0F10}
+.hint{display:none;font-size:13px;color:var(--muted);margin:0 0 10px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:16px}.navlinks a:not(.btn){display:none}.larga{padding:24px}.hint{display:block}}
+
+.ml{display:none}
+@media(max-width:700px){
+.scroll{overflow:visible;border:0;background:none}
+.grid{min-width:0}
+.hd{display:none}
+.row{display:grid;grid-template-columns:1fr;gap:8px;padding:16px;margin-bottom:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.row.act{border-color:var(--violet)}
+.nm{font-size:18px}
+.cell{height:auto;min-height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;text-align:left}
+.ml{display:inline;font-size:13px;font-weight:500;color:var(--muted)}
+.cell[aria-pressed=true] .ml{color:#e4d6ff}
+.hint{display:none!important}
+.sel{height:48px}
+.ticket{bottom:8px;padding:16px}
+.ticket .r{font-size:16px}
+.tbtns,.tbtns .btn{width:100%;text-align:center}
+}
+.appsb{margin:8px 0 40px;border-radius:22px;padding:32px 36px;background:linear-gradient(120deg,#2a1d4a 0%,#4b2f8a 55%,#B58CFF 140%);border:1px solid #5a3fa0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:0 10px 40px rgba(181,140,255,.18)}
+.appsb .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d9c6ff;font-weight:600}
+.appsb h2{font-size:32px;margin:6px 0 8px}
+.appsb p{margin:0;color:#e6dcff;max-width:560px}
+.appsb .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.appsb .chips span{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:13px}
+.appsb .btn{background:#fff;color:#2a1d4a;font-size:16px;padding:15px 24px}
+@media(max-width:900px){.appsb{padding:24px}.appsb h2{font-size:26px}.appsb .btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo">conurbia<span>.ar</span></div>
+<div class="navlinks"><a href="#tablero">Líneas</a><a href="#apps">Apps</a><a href="#larga">A tu medida</a><a class="btn btn-ghost" id="navwsp" href="#">WhatsApp</a></div>
+</nav>
+<header class="hero">
+<div>
+<div class="eyebrow">Agencia de IA para tu negocio</div>
+<h1>Subite al bondi de la IA</h1>
+</div>
+<p class="lead">Decinos a dónde vas y te llevamos. Elegí tu línea, cómo querés viajar y tu destino.</p>
+</header>
+
+<section class="appsb" id="apps">
+<div><div class="k">Nuevo · apps.conurbia.ar</div><h2>Apps personalizadas a tus necesidades</h2><p>Herramientas simples hechas a medida. Gratis, sin anuncios y sin cuentas. Probalas ahora desde el celu.</p><div class="chips"><span>Gurises</span><span>Mangiamo</span><span>Nappy</span><span>Tranquera</span><span>Ecos</span><span>Consultorio</span></div></div>
+<a class="btn" href="https://apps.conurbia.ar" id="verapps">Ver las apps →</a>
+</section>
+
+<p class="hint">Deslizá la tabla para ver todas las columnas.</p>
+<section class="scroll" id="tablero"><div class="grid" id="grid"></div></section>
+
+<div class="ticket">
+<div><div class="t">TU BOLETO</div><div class="r" id="resumen">Falta elegir una línea, cómo viajar y tu destino</div></div>
+<div class="tbtns"><a class="btn btn-ghost" id="pagar" href="#" target="_blank" rel="noopener" role="button" style="display:none">Pagar ahora</a><a class="btn btn-off" id="pedir" href="#" role="button">Pedir mi boleto por WhatsApp</a></div>
+</div>
+
+<section class="dest" id="destinos">
+<h2>Mirá cómo queda en tu rubro</h2>
+<p class="sub">Abrí tu destino y fijate qué líneas aplican a tu negocio, con un ejemplo de cómo se ve.</p>
+<div id="dlist"></div>
+</section>
+
+<section class="larga" id="larga">
+<div>
+<h2>¿Tenés un proyecto propio?</h2>
+<p>Si tenés una idea que no está en la tabla, escribinos y lo armamos a tu medida. Sin líneas ni boletos fijos: se cotiza aparte.</p>
+</div>
+<a class="btn btn-dark" id="largawsp" href="#">Contanos tu proyecto</a>
+</section>
+
+<footer><div>Conurbia.ar · Subite al bondi de la IA</div><div><a class="igl" href="https://www.instagram.com/conurbia.ar/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@conurbia.ar</a></div></footer>
+</div>
+<div class="ov" id="ov"></div>
+<script>
+const WHATSAPP = "5491123978554";
+const PRECIOS = ["$15.000","$50.000 / hora","A convenir"];
+const PAGO = ["https://mpago.la/2hemuzh","https://mpago.la/2EX9qYU",null];
+const MODOS = ["Vos mismo (guía)","Con nosotros (asesoría)","Por vos (llave en mano)"];
+const LINEAS = [
+ "Respuestas para WhatsApp","WhatsApp Business armado","Lista de precios, carta o servicios",
+ "Promos y posteos de redes","Confirmaciones y recordatorios","Agenda de turnos",
+ "Pedidos y cupos","Catálogo web, stock y costos","Seña y cobros",
+ "Fichas y reactivación de clientes","Asistente y automatizaciones con IA"
+];
+const RUBROS = ["Peluquería","Uñas","Barbería","Estética y depilación","Kiosco","Almacén de barrio","Verdulería","Carnicería","Panadería y pastelería","Rotisería y viandas","Local de ropa","Librería y papelería","Ferretería","Gomería y taller","Lavadero de autos","Veterinaria y pet shop","Gimnasio y estudios","Plomero, electricista y oficios","Remisería","Fletes y mudanzas"];
+const MCORTO=["Vos mismo (guía)","Con nosotros (asesoría)","Por vos (llave en mano)"];
+const sel={l:null,b:null,r:null};
+const wa=t=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t);
+function draw(){
+ let h='<div class="hd"><div>LÍNEA</div><div>VOS MISMO<small>(GUÍA)</small></div><div>CON NOSOTROS<small>(ASESORÍA)</small></div><div>POR VOS<small>(LLAVE EN MANO)</small></div><div>DESTINOS<small>(TU RUBRO)</small></div></div>';
+ LINEAS.forEach((x,i)=>{
+  h+='<div class="row'+(sel.l===i?' act':'')+'"><div class="nm">'+x+'</div>';
+  PRECIOS.forEach((p,k)=>{h+='<button type="button" class="cell" data-l="'+i+'" data-b="'+k+'" aria-pressed="'+(sel.l===i&&sel.b===k)+'" aria-label="'+x+', '+MODOS[k]+', '+p+'"><span class="ml">'+MCORTO[k]+'</span>'+p+'</button>';});
+  h+='<select class="sel" data-l="'+i+'" aria-label="Destino para '+x+'"><option value="">Elegí tu rubro</option>'+RUBROS.map((r,k)=>'<option value="'+k+'"'+(sel.r===k?' selected':'')+'>'+r+'</option>').join("")+'</select></div>';
+ });
+ const g=document.getElementById("grid"); g.innerHTML=h;
+ g.querySelectorAll(".cell").forEach(c=>c.onclick=()=>{sel.l=+c.dataset.l;sel.b=+c.dataset.b;draw();update();});
+ g.querySelectorAll(".sel").forEach(s=>s.onchange=()=>{sel.l=+s.dataset.l;sel.r=s.value===""?null:+s.value;draw();update();});
+}
+function update(){
+ const p=[],f=[];
+ if(sel.l!==null)p.push("Línea "+LINEAS[sel.l]);else f.push("una línea");
+ if(sel.b!==null)p.push(MODOS[sel.b]+" ("+PRECIOS[sel.b]+")");else f.push("cómo viajar");
+ if(sel.r!==null)p.push("Destino "+RUBROS[sel.r]);else f.push("tu destino");
+ const ok=f.length===0, btn=document.getElementById("pedir");
+ document.getElementById("resumen").textContent=ok?p.join(" · "):(p.length?p.join(" · ")+" · ":"")+"Falta elegir "+f.join(", ");
+ btn.className="btn "+(ok?"btn-green":"btn-off");
+ const pg=document.getElementById("pagar");const pl=(ok&&sel.b!==null)?PAGO[sel.b]:null;pg.style.display=pl?"inline-block":"none";if(pl)pg.href=pl;
+ btn.href=ok?wa("Hola Conurbia! Quiero subirme al bondi. "+p.join(". ")+"."):"#tablero";
+}
+
+const DET={
+"Peluquería":{neg:"Peluquería Lola",L:[
+{l:"Respuestas para WhatsApp",q:"Contestás consultas y pedidos de turno sin cortar el trabajo.",
+ p:"Cada consulta de precio o de turno te interrumpe en medio de un servicio, y si tardás, la clienta escribe a otra peluquería.",
+ s:["Te armamos las frases para consultas, horarios, precios y pedidos de turno.","Las adaptamos a tus servicios y a tu forma de hablar.","Quedan guardadas como respuestas rápidas en tu WhatsApp Business."],
+ r:["Frases listas para consultas, turnos y precios","Respuestas rápidas con acceso directo","Respondés en segundos, sin escribir de cero"],
+ f:"Peluquería Lola",e:[["in","Hola! Cuánto sale un corte y color?","10:42"],["out","¡Hola! Corte mujer $12.000 y color desde $25.000. ¿Querés que te reserve un turno? Decime qué día te queda cómodo.","10:42"],["in","El jueves a la tarde","10:43"]]},
+{l:"WhatsApp Business armado",q:"Tu perfil, horarios y mensajes automáticos, listos desde el día uno.",
+ p:"Un perfil incompleto y sin mensajes automáticos da una mala primera impresión y deja consultas sin respuesta fuera de horario.",
+ s:["Cargamos el perfil del negocio: nombre, horarios y datos.","Configuramos el mensaje de bienvenida y el de ausencia.","Dejamos respuestas rápidas y listas para ordenar tus chats."],
+ r:["Perfil del negocio completo","Bienvenida y ausencia automáticas","Listas para ordenar clientes y consultas"],
+ f:"Perfil de empresa",e:[["h","Perfil"],["l","Peluquería Lola","Lun a Sáb · 9 a 19"],["h","Mensaje de ausencia"],["out","Estamos fuera de horario. Mañana desde las 9 te respondemos.","21:05"]]},
+{l:"Lista de precios, carta o servicios",q:"Tus servicios con precios claros, fáciles de compartir y de actualizar.",
+ p:"Te preguntan lo mismo todos los días: qué hacés y cuánto cuesta. Y cada vez lo explicás de cero.",
+ s:["Ordenamos tus servicios en cortes, color y tratamientos.","Les ponemos precio y una descripción simple.","Te entregamos el formato para compartir en un mensaje y actualizar en minutos."],
+ r:["Carta de servicios con precios","Formato listo para mandar por WhatsApp","Fácil de actualizar cuando cambian los precios"],
+ f:"Servicios y precios",e:[["h","Cortes"],["l","Mujer","$12.000"],["l","Hombre","$8.000"],["h","Color"],["l","Raíces","$18.000"],["l","Mechas","desde $30.000"],["h","Tratamientos"],["l","Keratina","desde $35.000"]]},
+{l:"Promos y posteos de redes",q:"Textos de antes y después, promos y contenido listo para el mes.",
+ p:"Sabés que tenés que mostrar tu trabajo, pero no tenés tiempo de pensar qué subir ni cómo escribirlo.",
+ s:["Te armamos ideas y textos para mostrar tu trabajo y tus promos.","Los adaptamos a tus fechas y a tus servicios.","Los copiás, ponés la foto y publicás."],
+ r:["Textos de antes y después","Promos para fechas especiales","Ideas de contenido para todo el mes"],
+ f:"Posteo de Instagram",e:[["h","Texto del posteo"],["out","De castaño apagado a rubio miel con brillo. Reservá tu turno por WhatsApp, link en la bio.","—"]]},
+{l:"Confirmaciones y recordatorios",q:"Menos turnos perdidos: confirmás y recordás sin escribir uno por uno.",
+ p:"Los turnos que se olvidan o se cancelan a último momento dejan huecos que no se recuperan.",
+ s:["Armamos las plantillas de confirmación y de recordatorio.","Se envían el día anterior con el detalle del turno.","La clienta confirma o reprograma respondiendo un número."],
+ r:["Plantillas de confirmación y recordatorio","Aviso antes del turno","Menos ausencias y huecos en la agenda"],
+ f:"Peluquería Lola",e:[["out","Hola Camila! Te recordamos tu turno de mañana jueves 16:00 (corte y color). Respondé 1 para confirmar o 2 para reprogramar.","18:00"],["in","1","18:12"],["out","Listo, te esperamos!","18:12"]]},
+{l:"Agenda de turnos",q:"Reservas con horarios disponibles y duración según el servicio.",
+ p:"Coordinar turnos por mensaje te quita horas, y los horarios se cruzan.",
+ s:["Cargamos tus servicios con su duración.","Definimos tus horarios disponibles.","Tus clientas reservan y la agenda se ordena sola."],
+ r:["Agenda online con horarios disponibles","Duración por servicio","Dejás de coordinar por mensaje"],
+ f:"Agenda · Jueves",e:[["h","Jueves"],["l","15:00","Camila · Corte"],["l","16:00","Libre"],["l","17:00","Julia · Color (2 h)"],["l","19:00","Libre"]]},
+{l:"Seña y cobros",q:"Cerrás turnos con compromiso: cobro de seña al agendar.",
+ p:"Los turnos largos que se caen sin aviso te cuestan tiempo y plata.",
+ s:["Definimos qué servicios llevan seña y de cuánto.","Al reservar, la clienta recibe el link de pago.","El turno queda confirmado cuando se acredita."],
+ r:["Cobro de seña al agendar","Política de cancelación clara","Turnos con compromiso"],
+ f:"Peluquería Lola",e:[["out","Para reservar tu color necesitamos una seña de $5.000. Te paso el link de pago; el turno queda confirmado al acreditarse.","11:20"],["in","Listo, ya pagué!","11:26"],["out","Recibido! Tu turno del sábado 14:30 está confirmado.","11:27"]]},
+{l:"Fichas y reactivación de clientes",q:"Historial de cada clienta y mensajes a quienes hace tiempo no vienen.",
+ p:"No te acordás qué fórmula usaste hace tres meses, y las clientas que dejaron de venir se pierden sin que lo notes.",
+ s:["Armamos una ficha por clienta con color, fórmulas y preferencias.","Detectamos a quienes hace tiempo no vienen.","Les mandamos un mensaje para que vuelvan."],
+ r:["Ficha de cada clienta","Historial de color y preferencias","Mensajes para recuperar clientas dormidas"],
+ f:"Ficha y mensaje",e:[["h","Ficha"],["l","Camila R.","Color: rubio miel"],["l","Preferencias","Flequillo corto"],["h","Mensaje de reactivación"],["out","Hola Camila! Hace 3 meses que no te vemos. Esta semana tenemos 10% en retoque de color. ¿Te guardo un turno?","16:00"]]},
+{l:"Asistente y automatizaciones con IA",q:"Un asistente que responde, agenda y reprograma por WhatsApp.",
+ p:"Tenés la agenda a medias porque no podés contestar mientras trabajás, y de noche nadie atiende.",
+ s:["Le enseñamos al asistente tus servicios, precios y horarios.","Atiende por WhatsApp a cualquier hora.","Agenda, reprograma y te avisa cuando hay un turno nuevo."],
+ r:["Asistente que responde y agenda","Atención fuera de horario","Tu agenda llena sin estar pendiente"],
+ f:"Asistente de Lola",e:[["in","Tienen turno para color el sábado?","22:15"],["out","Sí, el sábado tengo 10:00 y 14:30 libres para color. ¿Cuál te sirve?","22:15"],["in","14:30","22:16"],["out","Listo, te reservé el sábado 14:30. Te llega la confirmación por acá.","22:16"]]}
+]}};
+const TK='<span class="tk">&#10003;&#10003;</span>';
+function wm(k,t,h,extra){return '<div class="wm '+k+'">'+t+(extra||"")+'<span class="tt">'+h+(k==="out"?TK:"")+'</span></div>';}
+function chat(name,sub,body,input,qr){
+ return '<div class="scr"><div class="wh"><div class="av">'+name.charAt(0)+'</div><div><b>'+name+'</b><small>'+sub+'</small></div></div><div class="wb">'+body+'</div>'+(qr||"")+(input===false?"":'<div class="wi"><div>Mensaje</div><i></i></div>')+'</div>';
+}
+const VIEW={
+"Respuestas para WhatsApp":()=>chat("Peluquería Lola","en línea",
+ wm("in","Hola! Cuánto sale un corte y color?","10:42")+
+ wm("out","¡Hola! Corte mujer $12.000 y color desde $25.000. ¿Querés que te reserve un turno? Decime qué día te queda cómodo.","10:42")+
+ wm("in","El jueves a la tarde","10:43"),true,
+ '<div class="qrs"><div><b>/precios</b> Corte mujer $12.000, color desde…</div><div><b>/turno</b> ¿Qué día y horario te queda cómodo?</div><div><b>/horarios</b> Lunes a sábados de 9 a 19</div></div>'),
+"WhatsApp Business armado":()=>'<div class="scr bz"><div class="top"><div class="big">L</div><b>Peluquería Lola</b><small>Peluquería</small><br><span class="ok">&#10003; Cuenta de empresa</span></div><div class="rw"><small>Descripción</small>Cortes, color y tratamientos. Turnos por WhatsApp.</div><div class="rw"><small>Horario</small>Abierto ahora · Lun a Sáb, 9 a 19</div><div class="rw"><small>Dirección</small>Calle de ejemplo 123</div><div class="rw" style="padding-bottom:6px"><small>Catálogo</small></div><div class="cat"><div style="background:#C8643F">Corte</div><div style="background:#8a4a2e">Color</div><div style="background:#5a3a2a">Tratamientos</div></div></div>',
+"Lista de precios, carta o servicios":()=>'<div class="pl"><div class="br"><b>LOLA</b><span>PELUQUERÍA</span></div><h5>CORTES</h5><div class="it">Mujer<i></i><b>$12.000</b></div><div class="it">Hombre<i></i><b>$8.000</b></div><div class="it">Niños<i></i><b>$6.000</b></div><h5>COLOR</h5><div class="it">Raíces<i></i><b>$18.000</b></div><div class="it">Color completo<i></i><b>desde $25.000</b></div><div class="it">Mechas<i></i><b>desde $30.000</b></div><h5>TRATAMIENTOS</h5><div class="it">Hidratación<i></i><b>$14.000</b></div><div class="it">Keratina<i></i><b>desde $35.000</b></div><div class="ft">TURNOS POR WHATSAPP · @PELUQUERIALOLA</div></div>',
+"Promos y posteos de redes":()=>{
+ const hair=(c,hl)=>'<path d="M0 0H100V150H0Z" fill="none"/><ellipse cx="50" cy="120" rx="46" ry="34" fill="#2B2220"/><rect x="42" y="88" width="16" height="22" fill="#E8C7A8"/><ellipse cx="50" cy="66" rx="24" ry="30" fill="#E8C7A8"/><path d="M24 62C20 22 40 10 54 12C74 14 82 34 76 62C80 96 82 118 70 136L62 90C60 74 40 66 34 52C32 80 34 110 28 136C16 118 20 92 24 62Z" fill="'+c+'"/><path d="M40 20C34 50 34 90 30 126M58 18C56 50 62 88 66 126" stroke="'+hl+'" stroke-width="2.4" fill="none" opacity=".7"/>';
+ return '<div class="ig"><div class="ih"><div class="ia">L</div>peluquerialola<span style="margin-left:auto">&middot;&middot;&middot;</span></div><svg viewBox="0 0 200 150" style="display:block;width:100%"><rect width="100" height="150" fill="#D9CFC4"/><rect x="100" width="100" height="150" fill="#EBDFCF"/><g>'+hair("#5a4535","#3a2a20")+'</g><g transform="translate(100 0)">'+hair("#E0B36A","#F6DFA8")+'</g><rect x="8" y="8" width="52" height="18" rx="9" fill="#00000099"/><text x="34" y="20.5" font-size="8.5" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">ANTES</text><rect x="140" y="8" width="52" height="18" rx="9" fill="#C8643F"/><text x="166" y="20.5" font-size="8.5" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">DESPUÉS</text></svg><div class="ac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6.5A8 8 0 1121 12z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3L10 14M22 3l-7 18-4-7-7-4z"/></svg></div><div class="tx"><b>128 Me gusta</b><br><b>peluquerialola</b> De castaño apagado a rubio miel con brillo. Reservá tu turno por WhatsApp, link en la bio.<small>Ver los 14 comentarios · hace 2 horas</small></div></div>';},
+"Confirmaciones y recordatorios":()=>chat("Peluquería Lola","en línea",
+ wm("out","Hola Camila! Te recordamos tu turno de mañana jueves 16:00 (corte y color).","18:00",'<div class="wq"><span>1 · Confirmar</span><span>2 · Reprogramar</span></div>')+
+ wm("in","1","18:12")+wm("out","Listo, te esperamos! Cualquier cambio avisanos por acá.","18:12")),
+"Agenda de turnos":()=>'<div class="ag"><div class="hd2"><b>Jueves 3 de diciembre</b><small>Peluquería Lola · 3 turnos</small></div><div class="dy"><div>L<b>30</b></div><div>M<b>1</b></div><div>M<b>2</b></div><div class="on2">J<b>3</b></div><div>V<b>4</b></div><div>S<b>5</b></div></div><div class="gr"><div class="hr" style="top:0">14</div><div class="hr" style="top:44px">15</div><div class="hr" style="top:88px">16</div><div class="hr" style="top:132px">17</div><div class="hr" style="top:176px">18</div><div class="hr" style="top:220px">19</div><div class="bk" style="top:46px;height:42px;background:#C8643F">Camila R.<small>Corte · 15:00 a 16:00</small></div><div class="bk fr" style="top:90px;height:40px">Libre · 16:00</div><div class="bk" style="top:134px;height:86px;background:#5a3a2a">Julia M.<small>Color · 17:00 a 19:00</small></div></div><div class="nw">+ Nuevo turno</div></div>',
+"Seña y cobros":()=>chat("Peluquería Lola","en línea",
+ wm("out","Para reservar tu color necesitamos una seña de $5.000. El turno queda confirmado al acreditarse.","11:20",'<div class="pay"><small>Seña · Color sábado 14:30</small><b>$5.000</b><span>Pagar ahora</span></div>')+
+ wm("in","Listo, ya pagué!","11:26")+wm("out","Recibido! Tu turno del sábado 14:30 está confirmado.","11:27")),
+"Fichas y reactivación de clientes":()=>'<div class="fc"><div class="t1"><div class="av2">CR</div><div><b>Camila R.</b><small>Clienta desde 2024 · 9 visitas</small></div></div><div class="tgs"><span>Color</span><span>Frecuente</span><span>Hace 3 meses</span></div><div class="kv"><span>Última visita</span>12 de agosto</div><div class="kv"><span>Fórmula</span>Rubio miel 8.3</div><div class="kv"><span>Preferencias</span>Flequillo corto</div><div class="kv"><span>Mensaje sugerido</span>Retoque 10%</div></div><div style="height:10px"></div>'+chat("Camila R.","",wm("out","Hola Camila! Hace 3 meses que no te vemos. Esta semana tenemos 10% en retoque de color. ¿Te guardo un turno?","16:00"),false),
+"Asistente y automatizaciones con IA":()=>chat("Peluquería Lola","Asistente virtual · responde 24 h",
+ wm("in","Tienen turno para color el sábado?","22:15")+wm("out","Sí, el sábado tengo 10:00 y 14:30 libres para color. ¿Cuál te sirve?","22:15")+'<div class="wtag">Respondido por el asistente</div>'+wm("in","14:30","22:16")+wm("out","Listo, te reservé el sábado 14:30. Te llega la confirmación por acá.","22:16"))
+};
+const RB={
+"Uñas":{n:"Uñas Mica",i:"M",c:"#D4537E",cl:"la clienta",t:"turno",d:"Esmaltado, diseños y service. Turnos por WhatsApp.",h:"Lun a Sáb · 10 a 19",ln:[1,2,3,4,5,6,8,9,10,11],
+pr:[["ESMALTADO",[["Semipermanente","$9.000"],["Tradicional","$5.000"],["Retiro","$3.000"]]],["DISEÑOS",[["Esculpidas","$16.000"],["Soft gel","$14.000"],["Diseño por uña","$500"]]]],
+c1:["Hola! Cuánto sale el semipermanente?","¡Hola! El semipermanente sale $9.000 y dura unas 3 semanas. ¿Querés que te reserve turno?","Sí, el viernes si tenés"],
+qr:[["/precios","Semipermanente $9.000, esculpidas…"],["/turno","¿Qué día y horario te queda cómodo?"],["/horarios","Lunes a sábados de 10 a 19"]],
+post:{k:"nails",cap:"Del esmalte gastado a un nude con brillo. Reservá tu turno por WhatsApp, link en la bio."},
+rec:"Hola Sofi! Te recordamos tu turno de mañana viernes 17:00 (semipermanente).",
+ag:[[14,1,"Sofi L.","Semipermanente"],[15,1,null],[16,2,"Valen P.","Esculpidas"]],
+sn:["Para reservar esculpidas necesitamos una seña de $4.000. El turno queda confirmado al acreditarse.","$4.000","Seña · Esculpidas viernes 17:00"],
+fc:["SL","Sofi L.","Clienta desde 2025 · 6 visitas",["Semipermanente","Frecuente","Hace 3 semanas"],[["Último diseño","Nude con brillo"],["Forma","Almendra corta"],["Retoque","A las 3 semanas"]]],
+rea:"Hola Sofi! Ya pasaron 3 semanas de tu último esmaltado. ¿Te guardo un turno para el retoque?",
+as:["Tienen turno para esculpidas el sábado?","Sí, el sábado tengo 11:00 y 15:30 libres. ¿Cuál te sirve?","15:30","Listo, te reservé el sábado 15:30. Te llega la confirmación por acá."]},
+"Barbería":{n:"Barbería Don Ñato",i:"D",c:"#378ADD",cl:"el cliente",t:"turno",d:"Cortes, barba y combos. Turnos por WhatsApp.",h:"Mar a Sáb · 10 a 20",ln:[1,2,3,4,5,6,9,10,11],
+pr:[["CORTES",[["Corte clásico","$7.000"],["Degradé","$8.500"],["Corte + barba","$12.000"]]],["BARBA",[["Perfilado","$4.000"],["Barba completa","$6.000"]]]],
+c1:["Buenas! Cuánto sale corte y barba?","¡Buenas! Corte + barba $12.000. ¿Querés turno? Tengo hoy 18:30 o mañana 11:00.","Mañana 11 dale"],
+qr:[["/precios","Corte clásico $7.000, degradé…"],["/turno","¿Qué día y horario te queda bien?"],["/horarios","Martes a sábados de 10 a 20"]],
+post:{k:"promo",t1:"CORTE + BARBA",t2:"$12.000",t3:"Martes y miércoles",bg:"#185FA5",cap:"Martes y miércoles corte + barba a $12.000. Reservá por WhatsApp, link en la bio."},
+rec:"Hola Nico! Te recordamos tu turno de mañana a las 11:00 (corte + barba).",
+ag:[[14,1,"Nico G.","Corte + barba"],[15,1,"Fede R.","Degradé"],[16,1,null],[17,1,"Lucas M.","Corte clásico"]],
+sn:["Para reservar fuera de horario pico pedimos una seña de $3.000. Se descuenta del total.","$3.000","Seña · Corte + barba sábado 12:00"],
+fc:["NG","Nico G.","Cliente desde 2025 · 11 visitas",["Degradé","Barba","Cada 3 semanas"],[["Último corte","Degradé bajo"],["Máquina","Guarda 2"],["Próximo","En 3 semanas"]]],
+rea:"Hola Nico! Ya pasaron 4 semanas del último corte. ¿Te guardo un turno esta semana?",
+as:["Tienen turno para hoy a la tarde?","Hoy tengo 17:30 y 19:00 libres. ¿Cuál te sirve?","19:00","Listo, te anoté hoy a las 19:00. Te llega la confirmación por acá."]},
+"Estética y depilación":{n:"Centro Aura",i:"A",c:"#D85A30",cl:"la clienta",t:"turno",d:"Tratamientos faciales, corporales y depilación definitiva.",h:"Lun a Vie · 9 a 19",ln:[1,2,3,4,5,6,9,10,11],
+pr:[["FACIALES",[["Limpieza facial","$16.000"],["Peeling","$20.000"]]],["DEPILACIÓN",[["Piernas completas","$12.000"],["Axilas","$5.000"],["Pack 6 sesiones","$60.000"]]]],
+c1:["Hola! Cuánto sale la limpieza facial?","¡Hola! La limpieza facial sale $16.000 y dura 60 minutos. ¿Querés que te reserve turno?","Sí, el miércoles"],
+qr:[["/precios","Limpieza facial $16.000, peeling…"],["/cuidados","Evitá el sol 48 hs después"],["/horarios","Lunes a viernes de 9 a 19"]],
+post:{k:"promo",t1:"PACK 6 SESIONES",t2:"$60.000",t3:"Depilación de piernas",bg:"#993C1D",cap:"Pack de 6 sesiones de depilación de piernas a $60.000. Consultá por WhatsApp, link en la bio."},
+rec:"Hola Vero! Te recordamos tu turno de mañana a las 15:00 (limpieza facial).",
+ag:[[14,1,"Vero S.","Limpieza facial"],[15,1,null],[16,1,"Ana T.","Depilación"],[17,1,"Mica B.","Peeling"]],
+sn:["Para reservar tu pack de sesiones pedimos una seña de $10.000. Queda confirmado al acreditarse.","$10.000","Seña · Pack 6 sesiones"],
+fc:["VS","Vero S.","Clienta desde 2025 · 5 visitas",["Facial","Pack activo","Sesión 3 de 6"],[["Tratamiento","Depilación piernas"],["Sesiones usadas","3 de 6"],["Próxima","En 4 semanas"]]],
+rea:"Hola Vero! Tu próxima sesión de depilación toca esta semana. ¿Te guardo un turno?",
+as:["Tienen turno para depilación esta semana?","Sí, tengo jueves 16:00 y viernes 10:30. ¿Cuál te sirve?","Jueves 16","Listo, te reservé el jueves 16:00. Te llega la confirmación por acá."]},
+"Kiosco":{n:"Kiosco El Sol",i:"S",c:"#EF9F27",cl:"el cliente",t:"pedido",d:"Golosinas, bebidas y más. Pedidos por WhatsApp.",h:"Todos los días · 7 a 23",ln:[1,2,3,4,7,8,11],
+pr:[["BEBIDAS",[["Gaseosa 1,5 L","$2.800"],["Agua 500 ml","$1.200"],["Cerveza lata","$2.400"]]],["GOLOSINAS",[["Alfajor","$900"],["Chocolate","$1.800"],["Papas fritas","$1.500"]]]],
+c1:["Hola! Tienen gaseosa fría y hielo?","¡Hola! Sí, gaseosa 1,5 L a $2.800 y bolsa de hielo $2.000. ¿Te lo llevamos?","Sí, a Mitre 456 porfa"],
+qr:[["/precios","Gaseosa 1,5 L $2.800, agua…"],["/horarios","Todos los días de 7 a 23"],["/envio","Delivery sin costo en 5 cuadras"]],
+post:{k:"promo",t1:"COMBO TARDE",t2:"$4.500",t3:"Gaseosa + alfajor + papas",bg:"#BA7517",cap:"Combo tarde: gaseosa + alfajor + papas a $4.500. Pedilo por WhatsApp, link en la bio."},
+ped:[["Martín","Gaseosa x2 + hielo","Entrega 20:30"],["Lucía","Combo tarde","Retira 19:00"],["Pablo","Cigarrillos + agua","Entrega 21:00"]],cupo:"Pedidos de hoy: 12",stk:"Stock bajo: bolsas de hielo (3)",
+as:["Tienen delivery a esta hora?","Sí, hasta las 23. ¿Qué te llevamos?","2 gaseosas y papas","Listo: 2 gaseosas + papas $7.100. Llega en 20 minutos."]},
+"Almacén de barrio":{n:"Almacén Don Raúl",i:"R",c:"#639922",cl:"el vecino",t:"pedido",d:"Almacén de barrio con envíos y cuenta corriente.",h:"Lun a Sáb · 8 a 21",ln:[1,2,3,4,7,8,10,11],
+pr:[["ALMACÉN",[["Yerba 1 kg","$5.200"],["Fideos 500 g","$1.600"],["Aceite 900 ml","$3.900"]]],["LÁCTEOS",[["Leche 1 L","$1.700"],["Queso cremoso kg","$9.500"]]]],
+c1:["Buen día! Hacen envíos?","¡Buen día! Sí, en el barrio sin costo desde $10.000. ¿Qué necesitás?","Yerba, fideos y leche"],
+qr:[["/precios","Yerba $5.200, fideos $1.600…"],["/horarios","Lunes a sábados de 8 a 21"],["/envio","Sin costo desde $10.000"]],
+post:{k:"promo",t1:"OFERTA DE LA SEMANA",t2:"$4.700",t3:"Yerba 1 kg",bg:"#3B6D11",cap:"Oferta de la semana: yerba 1 kg a $4.700. Pedí por WhatsApp, link en la bio."},
+ped:[["Doña Marta","Yerba + fideos + leche","Entrega 11:00"],["Carlos","Pedido semanal","Retira 17:00"],["Julia","Lácteos","Entrega 18:30"]],cupo:"Pedidos de hoy: 9",stk:"Stock bajo: aceite 900 ml (4)",
+fc:["DM","Doña Marta","Vecina desde 2019 · cuenta corriente",["Fiado","Pedido semanal","Al día"],[["Saldo","$12.400"],["Último pago","Hace 6 días"],["Pedido habitual","Yerba + leche"]]],
+rea:"Hola Doña Marta! Tiene un saldo de $12.400. Cuando pueda pasa o transfiere. Gracias!",
+as:["Tienen aceite?","Sí, aceite 900 ml a $3.900. ¿Cuántos querés?","2","Anotado: 2 aceites $7.800. Te los llevamos hoy antes de las 19."]},
+"Verdulería":{n:"Verdulería La Quinta",i:"Q",c:"#639922",cl:"el cliente",t:"pedido",d:"Frutas y verduras frescas. Bolsones y envíos.",h:"Lun a Sáb · 8 a 20",ln:[1,2,3,4,7,8,11],
+pr:[["VERDURAS",[["Tomate kg","$2.800"],["Papa kg","$1.500"],["Cebolla kg","$1.300"]]],["FRUTAS",[["Banana kg","$2.400"],["Manzana kg","$2.900"],["Naranja kg","$1.800"]]]],
+c1:["Hola! Tienen bolsón de verduras?","¡Hola! Sí, bolsón familiar $14.000 con 8 productos de estación. ¿Te lo armamos?","Sí, para mañana"],
+qr:[["/precios","Tomate $2.800, papa $1.500…"],["/bolson","Bolsón familiar $14.000"],["/horarios","Lunes a sábados de 8 a 20"]],
+post:{k:"promo",t1:"BOLSÓN FAMILIAR",t2:"$14.000",t3:"8 productos de estación",bg:"#3B6D11",cap:"Bolsón familiar de estación a $14.000. Pedilo por WhatsApp, link en la bio."},
+ped:[["Laura","Bolsón familiar","Entrega 10:00"],["Gustavo","Tomate 3 kg + papa 5 kg","Retira 12:00"],["Nora","Bolsón + frutas","Entrega 17:30"]],cupo:"Bolsones de hoy: 14 de 20",stk:"Stock bajo: tomate (6 kg)",
+as:["Tienen frutillas?","Sí, llegaron hoy a $5.500 el kilo. ¿Cuántos kilos?","1 kilo y medio","Anotado: 1,5 kg $8.250. Te lo llevamos antes de las 13."]},
+"Carnicería":{n:"Carnicería El Corte",i:"C",c:"#A32D2D",cl:"el cliente",t:"pedido",d:"Cortes frescos, achuras y combos de asado.",h:"Lun a Sáb · 8 a 20",ln:[1,2,3,4,7,8,10,11],
+pr:[["VACUNO",[["Asado kg","$9.800"],["Vacío kg","$11.500"],["Bife de chorizo kg","$12.900"]]],["COMBOS",[["Combo asado 4 personas","$24.000"],["Pollo entero","$5.200"]]]],
+c1:["Hola! Cuánto sale el asado?","¡Hola! Asado $9.800 el kilo. También tenemos combo para 4 por $24.000. ¿Te armo el pedido?","El combo, para el sábado"],
+qr:[["/precios","Asado kg $9.800, vacío…"],["/combos","Combo asado 4 personas $24.000"],["/horarios","Lunes a sábados de 8 a 20"]],
+post:{k:"promo",t1:"COMBO ASADO",t2:"$24.000",t3:"Para 4 personas",bg:"#791F1F",cap:"Combo asado para 4 a $24.000. Encargalo por WhatsApp para el fin de semana."},
+ped:[["Hernán","Combo asado x4","Retira sáb 11:00"],["Silvia","Pollo + vacío","Entrega 12:30"],["Daniel","Asado 3 kg","Retira 18:00"]],cupo:"Pedidos del sábado: 18",stk:"Stock bajo: vacío (5 kg)",
+fc:["HR","Hernán R.","Cliente habitual · 14 compras",["Asado","Los sábados","Combo"],[["Pedido habitual","Combo asado x4"],["Última compra","Hace 2 semanas"],["Preferencia","Corte grueso"]]],
+rea:"Hola Hernán! Este sábado tenemos combo asado x4 a $24.000. ¿Te lo reservo?",
+as:["Tienen bife de chorizo?","Sí, a $12.900 el kilo. ¿Cuánto necesitás?","2 kilos","Anotado: 2 kg $25.800. Podés retirar hoy hasta las 20."]},
+"Panadería y pastelería":{n:"Panadería La Espiga",i:"E",c:"#BA7517",cl:"el cliente",t:"encargue",d:"Pan, facturas y tortas por encargue.",h:"Todos los días · 7 a 20",ln:[1,2,3,4,5,7,8,9,11],
+pr:[["TORTAS",[["Chocotorta","$18.000"],["Lemon pie","$16.000"],["Torta de cumple","desde $22.000"]]],["PANIFICADOS",[["Docena de facturas","$7.500"],["Pan de campo kg","$3.600"]]]],
+c1:["Hola! Hacen tortas de cumpleaños?","¡Hola! Sí, desde $22.000, para 10 porciones. Pedimos 48 hs de anticipación y seña. ¿Para qué fecha?","Para el sábado 5"],
+qr:[["/precios","Chocotorta $18.000, lemon pie…"],["/encargues","Con 48 hs de anticipación y seña"],["/horarios","Todos los días de 7 a 20"]],
+post:{k:"promo",t1:"TORTAS DE CUMPLE",t2:"desde $22.000",t3:"Encargá con 48 hs",bg:"#854F0B",cap:"Tortas de cumpleaños desde $22.000. Encargá con 48 hs de anticipación por WhatsApp."},
+rec:"Hola Romina! Te recordamos que mañana retirás tu torta de cumple a las 11:00. Te esperamos!",
+ped:[["Romina","Torta de cumple","Retira sáb 11:00"],["Carlos","Chocotorta","Retira vie 18:00"],["Eva","Docena de facturas","Retira sáb 8:30"]],cupo:"Cupos del sábado: 7 de 10",stk:"Stock bajo: dulce de leche repostero",
+sn:["Para reservar tu torta pedimos una seña de $8.000. El encargue queda confirmado al acreditarse.","$8.000","Seña · Torta de cumple sábado 5"],
+as:["Tienen lugar para una torta el sábado?","Sí, quedan 3 cupos para el sábado. ¿Qué torta querés?","Chocotorta","Anotado: chocotorta para el sábado, seña de $8.000. Te paso el link de pago."]},
+"Rotisería y viandas":{n:"Rotisería Doña Elba",i:"E",c:"#D85A30",cl:"el cliente",t:"pedido",d:"Comida casera, viandas y menú del día.",h:"Lun a Sáb · 11 a 15 y 19 a 23",ln:[1,2,3,4,7,8,10,11],
+pr:[["MENÚ DEL DÍA",[["Milanesa con puré","$7.500"],["Tarta de verdura","$6.200"],["Pollo al horno","$7.000"]]],["VIANDAS",[["Vianda semanal x5","$32.000"],["Postre","$2.500"]]]],
+c1:["Hola! Qué hay de menú hoy?","¡Hola! Hoy: milanesa con puré $7.500, tarta de verdura $6.200 y pollo al horno $7.000. ¿Qué te anoto?","2 milanesas, entrega 12:30"],
+qr:[["/menu","Milanesa con puré $7.500, tarta…"],["/horarios","Lunes a sábados de 11 a 15 y 19 a 23"],["/viandas","Vianda semanal x5 $32.000"]],
+post:{k:"promo",t1:"MENÚ DEL DÍA",t2:"$7.500",t3:"Milanesa con puré",bg:"#993C1D",cap:"Menú de hoy: milanesa con puré $7.500. Pedí por WhatsApp hasta las 12, link en la bio."},
+ped:[["Laura","2 milanesas","Entrega 12:30"],["Estudio Pérez","5 viandas","Entrega 13:00"],["Gonzalo","Pollo al horno","Retira 13:15"]],cupo:"Pedidos del mediodía: 22",stk:"Stock bajo: milanesa (6 porciones)",
+fc:["EP","Estudio Pérez","Cliente semanal · 5 viandas",["Viandas","Lunes a viernes","Pago mensual"],[["Pedido habitual","5 viandas variadas"],["Entrega","13:00"],["Próxima renovación","Lunes"]]],
+rea:"Hola! Se renueva tu pedido semanal de 5 viandas. ¿Lo repetimos igual?",
+as:["Tienen menú vegetariano?","Sí, hoy tarta de verdura $6.200. ¿Cuántas querés?","2","Anotado: 2 tartas $12.400. Te las llevamos a las 13:00."]},
+"Local de ropa":{n:"Local Brisa",i:"B",c:"#D4537E",cl:"la clienta",t:"pedido",d:"Ropa de temporada. Envíos y reservas por WhatsApp.",h:"Lun a Sáb · 10 a 20",ln:[1,2,3,4,8,9,10,11],
+pr:[["VERANO",[["Remera lisa","$12.000"],["Vestido corto","$28.000"],["Short de lino","$18.000"]]],["BÁSICOS",[["Jean","$32.000"],["Buzo","$26.000"]]]],
+c1:["Hola! Tienen el vestido en talle M?","¡Hola! Sí, vestido corto talle M a $28.000. Te lo puedo reservar 48 hs. ¿Te lo guardo?","Sí por favor"],
+qr:[["/precios","Remera $12.000, vestido…"],["/talles","Del S al XL"],["/cambios","Cambios dentro de los 15 días"]],
+post:{k:"promo",t1:"NUEVA COLECCIÓN",t2:"VERANO",t3:"Ya en el local",bg:"#993556",cap:"Llegó la colección de verano. Consultá talles y reservá por WhatsApp, link en la bio."},
+sn:["Para reservar el vestido pedimos una seña de $7.000. Te lo guardamos 48 hs.","$7.000","Seña · Vestido corto talle M"],
+stk:"Stock bajo: vestido corto M (2)",
+fc:["LP","Lucía P.","Clienta desde 2025 · 4 compras",["Talle M","Verano","Frecuente"],[["Talle","M"],["Prefiere","Vestidos y lino"],["Última compra","Hace 2 meses"]]],
+rea:"Hola Lucía! Llegaron prendas nuevas de verano en tu talle. ¿Te las muestro?",
+as:["Tienen jeans talle 40?","Sí, jean $32.000 en talle 40 azul y negro. ¿Cuál preferís?","Azul","Te lo reservo en azul talle 40. Podés pasar a probártelo o te lo enviamos."]},
+"Librería y papelería":{n:"Librería El Cuaderno",i:"C",c:"#185FA5",cl:"el cliente",t:"pedido",d:"Útiles, lista escolar y fotocopias.",h:"Lun a Sáb · 8 a 20",ln:[1,2,3,4,5,7,8,11],
+pr:[["ÚTILES",[["Cuaderno 48 hojas","$2.800"],["Caja de lápices","$3.500"],["Mochila","$22.000"]]],["LISTAS",[["Lista 1° grado","$38.000"],["Lista 4° grado","$46.000"]]]],
+c1:["Hola! Arman las listas escolares?","¡Hola! Sí, mandanos la lista por foto y te armamos el pedido con el total. ¿De qué grado?","4° grado, te la paso"],
+qr:[["/listas","Mandá la lista por foto"],["/precios","Cuaderno $2.800, mochila…"],["/horarios","Lunes a sábados de 8 a 20"]],
+post:{k:"promo",t1:"VUELTA A CLASES",t2:"LISTAS ARMADAS",t3:"Mandanos tu lista",bg:"#0C447C",cap:"Armamos tu lista escolar completa. Mandala por WhatsApp, link en la bio."},
+rec:"Hola Paula! Tu lista de 4° grado ya está lista para retirar. Total $46.000. Te esperamos hasta las 20.",
+ped:[["Paula","Lista 4° grado","Retira 17:00"],["Marcos","Lista 1° grado","Retira 18:30"],["Colegio San Martín","Fotocopias x200","Entrega mañana"]],cupo:"Listas de hoy: 15",stk:"Stock bajo: cuadernos 48 hojas (10)",
+as:["Tienen la lista de 1° grado?","Sí, lista completa $38.000. ¿La querés para retirar o para envío?","Retiro","Listo, queda armada para retirar hoy desde las 17:00."]},
+"Ferretería":{n:"Ferretería El Tornillo",i:"T",c:"#5F5E5A",cl:"el cliente",t:"pedido",d:"Herramientas, materiales y presupuestos rápidos.",h:"Lun a Sáb · 8 a 18",ln:[1,2,3,4,8,10,11],
+pr:[["HERRAMIENTAS",[["Taladro percutor","$68.000"],["Juego de destornilladores","$12.500"],["Martillo","$7.800"]]],["MATERIALES",[["Cemento 25 kg","$9.500"],["Caño PVC 3 m","$6.400"]]]],
+c1:["Hola! Tienen caño PVC de 40?","¡Hola! Sí, caño PVC de 40 mm a $6.400 la barra de 3 m. ¿Cuántas necesitás?","4 barras y codos"],
+qr:[["/precios","Taladro $68.000, cemento…"],["/horarios","Lunes a sábados de 8 a 18"],["/presupuesto","Mandá la lista y te cotizamos"]],
+post:{k:"promo",t1:"OFERTA DE TEMPORADA",t2:"-15%",t3:"En herramientas manuales",bg:"#444441",cap:"15% off en herramientas manuales esta semana. Consultá por WhatsApp, link en la bio."},
+stk:"Stock bajo: cemento 25 kg (8)",
+fc:["CG","Constructora Gómez","Cliente de obra · cuenta corriente",["Obra","Cuenta corriente","Mensual"],[["Saldo","$84.500"],["Última compra","Hace 5 días"],["Obra actual","Calle Falsa 123"]]],
+rea:"Hola! Te recordamos que tu cuenta tiene un saldo de $84.500. ¿Pasamos el detalle?",
+as:["Tienen mecha de widia de 8?","Sí, mecha de widia 8 mm a $2.900. ¿Cuántas?","3","Anotadas 3 mechas $8.700. Podés retirarlas hoy hasta las 18."]},
+"Gomería y taller":{n:"Gomería El Rulo",i:"R",c:"#444441",cl:"el cliente",t:"turno",d:"Cubiertas, alineación, balanceo y service.",h:"Lun a Vie · 8 a 18 · Sáb 8 a 13",ln:[1,2,3,4,5,6,10,11],
+pr:[["SERVICIOS",[["Alineación y balanceo","$22.000"],["Cambio de cubierta","$5.000"],["Reparación de pinchadura","$4.500"]]],["SERVICE",[["Cambio de aceite","$38.000"],["Frenos (por eje)","$32.000"]]]],
+c1:["Hola! Cuánto sale alinear y balancear?","¡Hola! Alineación y balanceo $22.000, demora 1 hora. ¿Querés turno?","Mañana a la mañana"],
+qr:[["/precios","Alineación y balanceo $22.000…"],["/turno","¿Qué día y horario te queda bien?"],["/horarios","Lunes a viernes de 8 a 18"]],
+post:{k:"promo",t1:"ALINEACIÓN + BALANCEO",t2:"$22.000",t3:"Reservá tu turno",bg:"#2C2C2A",cap:"Alineación y balanceo $22.000. Reservá tu turno por WhatsApp, link en la bio."},
+rec:"Hola Diego! Te recordamos tu turno de mañana a las 9:00 (alineación y balanceo, Gol Trend).",
+ag:[[14,1,"Diego F.","Alineación"],[15,1,null],[16,1,"Ana L.","Cambio de aceite"],[17,1,"Marcos R.","Frenos"]],
+fc:["DF","Diego F.","Cliente desde 2024 · Gol Trend",["Gol Trend","Service","A los 10.000 km"],[["Patente","AB 123 CD"],["Último service","Hace 5 meses"],["Próximo aviso","Cambio de aceite"]]],
+rea:"Hola Diego! Tu Gol Trend ya está por llegar a los 10.000 km del último service. ¿Te reservo un turno?",
+as:["Tienen turno para service esta semana?","Sí, el jueves 9:00 y el viernes 14:00. ¿Cuál te sirve?","Jueves 9","Listo, te reservé el jueves 9:00. Te llega la confirmación por acá."]},
+"Veterinaria y pet shop":{n:"Veterinaria Patitas",i:"P",c:"#1D9E75",cl:"el cliente",t:"turno",d:"Consultas, vacunas, baños y alimento balanceado.",h:"Lun a Sáb · 9 a 20",ln:[1,2,3,4,5,6,8,10,11],
+pr:[["CONSULTAS",[["Consulta general","$14.000"],["Vacuna anual","$11.000"],["Desparasitación","$6.500"]]],["PET SHOP",[["Baño y corte","$15.000"],["Alimento 15 kg","$48.000"]]]],
+c1:["Hola! Cuánto sale la vacuna anual?","¡Hola! Vacuna anual $11.000, incluye la consulta. ¿Para perro o gato? ¿Te reservo turno?","Perro, el sábado"],
+qr:[["/precios","Consulta $14.000, vacuna…"],["/vacunas","Tu mascota tiene control en 30 días"],["/horarios","Lunes a sábados de 9 a 20"]],
+post:{k:"promo",t1:"VACUNACIÓN ANUAL",t2:"$11.000",t3:"Incluye consulta",bg:"#0F6E56",cap:"Vacunación anual $11.000 con consulta incluida. Reservá por WhatsApp, link en la bio."},
+rec:"Hola Julia! Te recordamos el turno de Toby mañana a las 11:00 (vacuna anual).",
+ag:[[14,1,"Toby · Julia","Vacuna anual"],[15,1,null],[16,1,"Mora · Hugo","Consulta"],[17,1,"Luna · Ceci","Baño y corte"]],
+stk:"Stock bajo: alimento 15 kg (4)",
+fc:["TJ","Toby · Julia","Perro · Labrador · 3 años",["Vacunas al día","Control anual","Peso 28 kg"],[["Última vacuna","12 de marzo"],["Próxima","En 15 días"],["Desparasitación","Cada 3 meses"]]],
+rea:"Hola Julia! A Toby le toca la vacuna anual en 15 días. ¿Te reservo un turno?",
+as:["Tienen turno para hoy?","Hoy tengo 17:30 y 19:00 libres. ¿Cuál te sirve?","17:30","Listo, te reservé hoy a las 17:30. Te llega la confirmación por acá."]},
+"Plomero, electricista y oficios":{n:"Servicios Pérez",i:"P",c:"#185FA5",cl:"el cliente",t:"turno",d:"Plomería, electricidad y reparaciones del hogar.",h:"Lun a Sáb · 8 a 19",ln:[1,2,3,4,6,9,10,11],
+pr:[["PLOMERÍA",[["Visita y diagnóstico","$12.000"],["Destape de cañería","$25.000"],["Cambio de canilla","$18.000"]]],["ELECTRICIDAD",[["Instalación de toma","$15.000"],["Térmica nueva","$22.000"]]]],
+c1:["Hola! Necesito arreglar una pérdida","¡Hola! Pasame una foto de la pérdida y tu zona, y te digo cuándo puedo ir. La visita sale $12.000.","Estoy en Lanús, te paso la foto"],
+qr:[["/precios","Visita $12.000, destape…"],["/zona","Zona sur: Lanús, Avellaneda, Lomas"],["/horarios","Lunes a sábados de 8 a 19"]],
+post:{k:"promo",t1:"TRABAJO TERMINADO",t2:"BAÑO COMPLETO",t3:"Cambio de grifería",bg:"#0C447C",cap:"Cambio de grifería y arreglo de pérdida, trabajo terminado. Pedí tu visita por WhatsApp."},
+ag:[[14,1,"Lanús · Pérdida","Visita"],[15,1,"Avellaneda · Toma","Electricidad"],[16,2,null]],
+sn:["Trabajo terminado en Lanús: cambio de canilla. Total $18.000. Te paso el link de pago o podés transferir.","$18.000","Cobro · Cambio de canilla"],
+fc:["MG","Marcela G.","Cliente desde 2025 · Lanús",["Plomería","Electricidad","2 trabajos"],[["Domicilio","Calle de ejemplo 456"],["Último trabajo","Cambio de canilla"],["Garantía","Hasta 30/12"]]],
+rea:"Hola Marcela! Pasaron 6 meses del último trabajo. ¿Querés que revisemos las cañerías?",
+as:["Pueden venir hoy a ver una pérdida?","Hoy tengo 16:00 o 18:00 en la zona. ¿Cuál te sirve? Pasame una foto.","16:00","Listo, hoy a las 16:00. Te avisamos cuando estemos llegando."]},
+"Remisería":{n:"Remis Del Barrio",i:"R",c:"#BA7517",cl:"el pasajero",t:"viaje",d:"Viajes en el barrio, al centro y a aeropuertos.",h:"Todos los días · 24 hs",ln:[1,2,3,4,5,6,7,11],
+pr:[["TARIFAS",[["Viaje dentro del barrio","$3.500"],["Al centro","$9.500"],["A Ezeiza","$38.000"]]],["EXTRAS",[["Equipaje grande","$1.500"],["Espera (por hora)","$6.000"]]]],
+c1:["Hola! Necesito un auto para ir a Ezeiza","¡Hola! A Ezeiza sale $38.000. ¿Para qué día y hora? ¿Desde qué dirección?","Mañana 6:00, Mitre 456"],
+qr:[["/tarifas","Barrio $3.500, centro $9.500…"],["/viaje","¿Origen, destino y horario?"],["/horarios","Todos los días, 24 hs"]],
+post:{k:"promo",t1:"A EZEIZA",t2:"$38.000",t3:"Servicio puerta a puerta",bg:"#854F0B",cap:"Traslados a Ezeiza $38.000 puerta a puerta. Reservá por WhatsApp, link en la bio."},
+rec:"Hola Marta! Tu viaje de mañana a Ezeiza sale a las 6:00 desde Mitre 456. Chofer: Raúl, Corolla gris.",
+ag:[[14,1,"Ezeiza · 6:00","Marta"],[15,1,"Centro · 9:30","Hotel Sur"],[16,1,null]],
+ped:[["Marta","Mitre 456 → Ezeiza","Mañana 6:00"],["Hotel Sur","Hotel → Centro","Hoy 18:30"],["Pablo","Barrio → Clínica","Hoy 19:00"]],cupo:"Viajes de hoy: 24",
+as:["Tienen auto disponible ahora?","Sí, en 10 minutos tengo uno. ¿Desde qué dirección?","Mitre 456","Listo: chofer Raúl, Corolla gris, llega en 10 minutos."]},
+"Gimnasio y estudios":{n:"Gimnasio Fuerza",i:"F",c:"#534AB7",cl:"el socio",t:"clase",d:"Musculación, funcional y clases grupales.",h:"Lun a Vie · 7 a 22 · Sáb 9 a 14",ln:[1,2,3,4,5,6,9,10,11],
+pr:[["PLANES",[["Pase libre mensual","$28.000"],["3 veces por semana","$22.000"],["Clase suelta","$5.000"]]],["EXTRAS",[["Clase de prueba","Gratis"],["Plan trimestral","$75.000"]]]],
+c1:["Hola! Cuánto sale el pase libre?","¡Hola! Pase libre mensual $28.000. Tenés una clase de prueba gratis, ¿querés reservarla?","Sí, mañana a la tarde"],
+qr:[["/planes","Pase libre $28.000, 3 veces…"],["/prueba","Reservá tu clase de prueba gratis"],["/horarios","Lunes a viernes de 7 a 22"]],
+post:{k:"promo",t1:"CLASE DE PRUEBA",t2:"GRATIS",t3:"Funcional · Lun, mié, vie",bg:"#3C3489",cap:"Clase de prueba gratis esta semana. Reservá tu lugar por WhatsApp, link en la bio."},
+rec:"Hola Tomi! Te recordamos tu clase de funcional de mañana a las 19:00. Respondé 1 para confirmar.",
+ag:[[14,1,"Funcional","8/12 lugares"],[15,1,"Spinning","Cupo completo"],[16,1,null],[17,2,"Musculación guiada","5/10"]],
+sn:["Tu cuota de diciembre vence el 10. Total $28.000. Te dejo el link de pago.","$28.000","Cuota · Pase libre diciembre"],
+fc:["TM","Tomás M.","Socio desde 2025 · 4 meses",["Pase libre","Funcional","Asiste 3 veces/sem"],[["Plan","Pase libre"],["Última asistencia","Ayer"],["Vence cuota","10 de diciembre"]]],
+rea:"Hola Tomás! Hace 2 semanas que no te vemos. Te esperamos esta semana en funcional. ¿Te guardo lugar?",
+as:["Tienen clases de funcional a la noche?","Sí, lunes, miércoles y viernes a las 20:00. ¿Te reservo lugar?","Miércoles","Listo, te reservé el miércoles 20:00. Te llega la confirmación por acá."]},
+"Lavadero de autos":{n:"Lavadero Brillo",i:"B",c:"#378ADD",cl:"el cliente",t:"turno",d:"Lavado simple, completo y pulido.",h:"Lun a Sáb · 8 a 18",ln:[1,2,3,4,5,6,10,11],
+pr:[["LAVADO",[["Lavado simple","$9.000"],["Lavado completo","$16.000"],["Interior","$12.000"]]],["EXTRAS",[["Pulido","$45.000"],["Encerado","$18.000"]]]],
+c1:["Hola! Cuánto sale el lavado completo?","¡Hola! Lavado completo $16.000, demora 1 hora. ¿Querés turno?","Hoy a la tarde"],
+qr:[["/precios","Lavado simple $9.000, completo…"],["/turno","¿Qué día y horario te queda bien?"],["/horarios","Lunes a sábados de 8 a 18"]],
+post:{k:"car",cap:"De sucio a espejo: lavado completo y encerado. Reservá tu turno por WhatsApp, link en la bio."},
+rec:"Hola Facu! Te recordamos tu turno de mañana a las 10:00 (lavado completo).",
+ag:[[14,1,"Facu P.","Lavado completo"],[15,1,"Lía G.","Interior"],[16,1,null],[17,1,"Dani R.","Pulido"]],
+fc:["FP","Facu P.","Cliente desde 2025 · Ford Focus",["Lavado completo","Cada 2 semanas","Plan mensual"],[["Vehículo","Ford Focus gris"],["Último lavado","Hace 2 semanas"],["Preferencia","Con encerado"]]],
+rea:"Hola Facu! Ya pasaron 2 semanas del último lavado. ¿Te guardo un turno esta semana?",
+as:["Tienen turno para lavar hoy?","Hoy tengo 15:30 y 17:00. ¿Cuál te sirve?","15:30","Listo, te reservé hoy a las 15:30. Te avisamos cuando esté listo."]},
+"Fletes y mudanzas":{n:"Fletes Del Sur",i:"F",c:"#854F0B",cl:"el cliente",t:"flete",d:"Fletes, mudanzas y traslados en zona sur y CABA.",h:"Lun a Sáb · 7 a 20",ln:[1,2,3,4,5,6,9,11],
+pr:[["FLETES",[["Flete chico (1 viaje)","$25.000"],["Flete + 1 ayudante","$38.000"],["Mudanza 1 ambiente","$80.000"]]],["EXTRAS",[["Ayudante extra","$12.000"],["Escaleras (por piso)","$3.000"]]]],
+c1:["Hola! Cuánto sale un flete de Lanús a Banfield?","¡Hola! Para cotizar necesito: dirección de origen y destino, qué llevás y si hay escaleras. ¿Me pasás los datos?","Heladera y 2 camas, 2° piso"],
+qr:[["/cotizar","Origen, destino, qué llevás…"],["/tarifas","Flete chico $25.000, mudanza…"],["/horarios","Lunes a sábados de 7 a 20"]],
+post:{k:"promo",t1:"MUDANZA 1 AMBIENTE",t2:"$80.000",t3:"Con 2 ayudantes",bg:"#633806",cap:"Mudanza de 1 ambiente $80.000 con 2 ayudantes. Cotizá por WhatsApp, link en la bio."},
+rec:"Hola Silvia! Confirmamos tu mudanza de mañana a las 8:00. Llegamos con 2 ayudantes. Respondé 1 para confirmar.",
+ag:[[14,2,"Mudanza · Lanús","Silvia"],[16,1,null],[17,1,"Flete · Banfield","Heladera"]],
+sn:["Para reservar la fecha pedimos una seña de $20.000. El resto se abona al finalizar.","$20.000","Seña · Mudanza sábado 8:00"],
+as:["Tienen fecha para el sábado?","Sí, el sábado tengo 8:00 y 13:00. ¿Cuál te sirve?","8:00","Listo, te reservé el sábado 8:00. Te paso el link para la seña de $20.000."]}
+};
+const LN=["","Respuestas para WhatsApp","WhatsApp Business armado","Lista de precios, carta o servicios","Promos y posteos de redes","Confirmaciones y recordatorios","Agenda de turnos","Pedidos y cupos","Catálogo web, stock y costos","Seña y cobros","Fichas y reactivación de clientes","Asistente y automatizaciones con IA"];
+const TPL={
+1:{q:"Contestás consultas y {t}s sin cortar el trabajo.",p:"Cada consulta de precio o de {t} te interrumpe mientras trabajás, y si tardás en contestar, {c} le escribe a otro negocio.",s:["Te armamos las frases para consultas, horarios, precios y {t}s.","Las adaptamos a lo que ofrecés y a tu forma de hablar.","Quedan guardadas como respuestas rápidas en tu WhatsApp Business."],r:["Frases listas para consultas, precios y {t}s","Respuestas rápidas con acceso directo","Respondés en segundos, sin escribir de cero"]},
+2:{q:"Tu perfil, horarios y mensajes automáticos, listos desde el día uno.",p:"Un perfil incompleto y sin mensajes automáticos da una mala primera impresión y deja consultas sin respuesta fuera de horario.",s:["Cargamos el perfil del negocio: nombre, horarios y datos.","Configuramos el mensaje de bienvenida y el de ausencia.","Dejamos respuestas rápidas y listas para ordenar tus chats."],r:["Perfil del negocio completo","Bienvenida y ausencia automáticas","Listas para ordenar clientes y consultas"]},
+3:{q:"Lo que ofrecés con precios claros, fáciles de compartir y de actualizar.",p:"Te preguntan lo mismo todos los días: qué ofrecés y cuánto cuesta, y cada vez lo explicás de cero.",s:["Ordenamos lo que ofrecés en categorías claras.","Les ponemos precio y una descripción simple.","Te entregamos el formato para compartir en un mensaje y actualizar en minutos."],r:["Lista o carta con precios","Formato listo para mandar por WhatsApp","Fácil de actualizar cuando cambian los precios"]},
+4:{q:"Textos de promos, novedades y contenido listo para el mes.",p:"Sabés que tenés que mostrar tu trabajo y tus ofertas, pero no tenés tiempo de pensar qué subir ni cómo escribirlo.",s:["Te armamos ideas y textos para mostrar tu trabajo y tus promos.","Los adaptamos a tus fechas y a lo que vendés.","Los copiás, ponés la foto y publicás."],r:["Textos de promos y novedades","Ideas para fechas especiales","Contenido pensado para todo el mes"]},
+5:{q:"Menos {t}s perdidos: confirmás y recordás sin escribir uno por uno.",p:"Los {t}s que se olvidan o se cancelan a último momento dejan huecos que no se recuperan.",s:["Armamos las plantillas de confirmación y de recordatorio.","Se envían antes del {t} con el detalle.","{C} confirma o reprograma respondiendo un número."],r:["Plantillas de confirmación y recordatorio","Aviso antes del {t}","Menos ausencias y menos huecos"]},
+6:{q:"Reservas con horarios disponibles y duración según el servicio.",p:"Coordinar {t}s por mensaje te quita horas, y los horarios se cruzan.",s:["Cargamos lo que ofrecés con su duración.","Definimos tus horarios disponibles.","Tus clientes reservan y la agenda se ordena sola."],r:["Agenda online con horarios disponibles","Duración según el servicio","Dejás de coordinar por mensaje"]},
+7:{q:"Pedidos ordenados y cupos por día, sin mensajes perdidos.",p:"Los pedidos llegan por mensajes sueltos y es fácil perder uno, mezclar horarios o prometer de más.",s:["Armamos el tablero de pedidos con quién, qué y para cuándo.","Definimos los cupos por día según tu capacidad.","Cada pedido nuevo se anota y te avisa."],r:["Tablero de pedidos ordenado","Cupos por día","Sin mensajes perdidos ni confusiones"]},
+8:{q:"Catálogo con pedido por WhatsApp, stock con alertas y costos claros.",p:"Tus productos y precios cambian seguido, y llevar el stock y los costos de memoria te hace perder ventas o plata.",s:["Cargamos tus productos con precio.","Armamos la planilla de stock con alertas de faltantes.","Calculamos costos y márgenes para que fijes precios sin perder."],r:["Catálogo con botón de pedido por WhatsApp","Stock con alertas","Costos y márgenes claros"]},
+9:{q:"Cerrás {t}s con compromiso: cobro de seña o pago al reservar.",p:"Los {t}s que se caen sin aviso o los cobros que se demoran te cuestan tiempo y plata.",s:["Definimos qué lleva seña o cobro anticipado y de cuánto.","Al reservar, {c} recibe el link de pago.","El {t} queda confirmado cuando se acredita."],r:["Cobro de seña o pago al reservar","Política de cancelación clara","Recordatorios de pagos pendientes"]},
+10:{q:"Historial de cada cliente y mensajes para recuperar a quienes no vienen.",p:"No te acordás qué necesitó cada cliente, y los que dejaron de venir se pierden sin que lo notes.",s:["Armamos una ficha por cliente con su historial y preferencias.","Detectamos a quienes hace tiempo no vienen o tienen saldo.","Les mandamos un mensaje para que vuelvan o se pongan al día."],r:["Ficha de cada cliente","Historial y preferencias","Mensajes para recuperar clientes"]},
+11:{q:"Un asistente que responde, agenda y anota por WhatsApp, a cualquier hora.",p:"Hay consultas fuera de horario y mientras trabajás que quedan sin respuesta, y cada una puede ser una venta.",s:["Le enseñamos al asistente tus productos, precios y horarios.","Atiende por WhatsApp a cualquier hora.","Agenda, anota y te avisa cuando hay algo nuevo."],r:["Asistente que responde y anota","Atención fuera de horario","Menos mensajes sin responder"]}
+};
+function fillT(x,d){return x.replace(/\{c\}/g,d.cl).replace(/\{C\}/g,d.cl.charAt(0).toUpperCase()+d.cl.slice(1)).replace(/\{t\}/g,d.t);}
+function slug(n){return n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");}
+function items(d){let a=[];d.pr.forEach(s=>s[1].forEach(i=>a.push(i)));return a;}
+function sh(c,o){return 'background:'+c+';opacity:'+o;}
+const G={
+1:d=>chat(d.n,"en línea",wm("in",d.c1[0],"10:42")+wm("out",d.c1[1],"10:42")+wm("in",d.c1[2],"10:43"),true,'<div class="qrs">'+d.qr.map(q=>'<div><b>'+q[0]+'</b> '+q[1]+'</div>').join("")+'</div>'),
+2:(d,r)=>'<div class="scr bz"><div class="top"><div class="big" style="background:'+d.c+'">'+d.i+'</div><b>'+d.n+'</b><small>'+r+'</small><br><span class="ok">&#10003; Cuenta de empresa</span></div><div class="rw"><small>Descripción</small>'+d.d+'</div><div class="rw"><small>Horario</small>'+d.h+'</div><div class="rw"><small>Dirección</small>Calle de ejemplo 123</div><div class="rw" style="padding-bottom:6px"><small>Catálogo</small></div><div class="cat">'+d.pr.slice(0,3).map((s,k)=>'<div style="background:'+d.c+';filter:brightness('+(1-k*.18)+')">'+s[0].charAt(0)+s[0].slice(1).toLowerCase()+'</div>').join("")+'</div></div>',
+3:(d,r)=>'<div class="pl" style="--ac:'+d.c+'"><div class="br"><b style="font-size:19px">'+d.n.toUpperCase()+'</b><span style="color:'+d.c+'">'+r.toUpperCase()+'</span></div>'+d.pr.map(s=>'<h5 style="color:'+d.c+'">'+s[0]+'</h5>'+s[1].map(i=>'<div class="it">'+i[0]+'<i></i><b>'+i[1]+'</b></div>').join("")).join("")+'<div class="ft">PEDÍ POR WHATSAPP · @'+slug(d.n).toUpperCase()+'</div></div>',
+4:d=>{
+ const p=d.post;let img="";
+ const pill=(x,y,w,t,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="18" rx="9" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(y+12.5)+'" font-size="8.5" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">'+t+'</text>';
+ if(p.k==="promo"){
+  const big=p.t2.length>8?19:30;
+  img='<rect width="200" height="150" fill="'+p.bg+'"/><circle cx="170" cy="20" r="60" fill="#ffffff" opacity=".10"/><circle cx="20" cy="140" r="46" fill="#000000" opacity=".12"/><text x="100" y="48" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Space Grotesk,sans-serif" letter-spacing="1.5">'+p.t1+'</text><text x="100" y="92" font-size="'+big+'" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Space Grotesk,sans-serif">'+p.t2+'</text><text x="100" y="116" font-size="9" fill="#ffffff" text-anchor="middle" font-family="Inter,sans-serif" opacity=".9">'+p.t3+'</text>';
+ }else if(p.k==="nails"){
+  let L="",R="";const cols=["#D4537E","#E8A0B4","#D4537E","#C0426C","#E8A0B4"];
+  for(let k=0;k<5;k++){const x=14+k*17,h=34+(k===2?10:k===1||k===3?4:-2);L+='<rect x="'+x+'" y="'+(86-h)+'" width="13" height="'+h+'" rx="6.5" fill="#E8C7A8" stroke="#c9a487" stroke-width="1"/>';R+='<rect x="'+(100+x)+'" y="'+(86-h)+'" width="13" height="'+h+'" rx="6.5" fill="'+cols[k]+'"/><rect x="'+(103+x)+'" y="'+(90-h)+'" width="3" height="'+(h/2.2)+'" rx="1.5" fill="#fff" opacity=".45"/>';}
+  img='<rect width="100" height="150" fill="#D9CFC4"/><rect x="100" width="100" height="150" fill="#F3E6E0"/>'+L+R+pill(8,8,52,"ANTES","#00000099")+pill(140,8,52,"DESPUÉS",d.c);
+ }else{
+  const car=(b,x,dirt)=>'<g transform="translate('+x+' 0)"><rect x="12" y="78" width="76" height="26" rx="8" fill="'+b+'"/><path d="M26 78L36 58H66L76 78Z" fill="'+b+'"/><path d="M33 76L40 62H62L69 76Z" fill="#cfe3f5" opacity=".85"/><circle cx="30" cy="106" r="9" fill="#2B2220"/><circle cx="70" cy="106" r="9" fill="#2B2220"/><circle cx="30" cy="106" r="4" fill="#9a9a9a"/><circle cx="70" cy="106" r="4" fill="#9a9a9a"/>'+dirt+'</g>';
+  const dirt='<circle cx="22" cy="92" r="4" fill="#6b5a46" opacity=".8"/><circle cx="52" cy="96" r="5" fill="#6b5a46" opacity=".8"/><circle cx="76" cy="90" r="3.5" fill="#6b5a46" opacity=".8"/><circle cx="40" cy="86" r="3" fill="#6b5a46" opacity=".7"/>';
+  const shine='<path d="M60 68l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/><path d="M24 90l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#fff" opacity=".9"/>';
+  img='<rect width="100" height="150" fill="#cfc7bb"/><rect x="100" width="100" height="150" fill="#dbeaf6"/>'+car("#8c8c86",0,dirt)+car("#2E7DD1",100,shine)+pill(8,8,52,"ANTES","#00000099")+pill(140,8,52,"DESPUÉS",d.c);
+ }
+ const ic='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6.5A8 8 0 1121 12z"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3L10 14M22 3l-7 18-4-7-7-4z"/></svg>';
+ return '<div class="ig"><div class="ih"><div class="ia" style="background:'+d.c+'">'+d.i+'</div>'+slug(d.n)+'<span style="margin-left:auto">&middot;&middot;&middot;</span></div><svg viewBox="0 0 200 150" style="display:block;width:100%">'+img+'</svg><div class="ac">'+ic+'</div><div class="tx"><b>86 Me gusta</b><br><b>'+slug(d.n)+'</b> '+p.cap+'<small>Ver los 9 comentarios · hace 2 horas</small></div></div>';
+},
+5:d=>chat(d.n,"en línea",wm("out",d.rec,"18:00",'<div class="wq"><span>1 · Confirmar</span><span>2 · Reprogramar</span></div>')+wm("in","1","18:12")+wm("out","Listo, te esperamos! Cualquier cambio avisanos por acá.","18:12")),
+6:d=>{
+ const n=d.ag.filter(b=>b[2]).length;
+ const bl=d.ag.map((b,k)=>{const top=(b[0]-14)*44+2,h=b[1]*44-4;
+  return b[2]?'<div class="bk" style="top:'+top+'px;height:'+h+'px;background:'+d.c+';filter:brightness('+(k%2?.72:1)+')">'+b[2]+'<small>'+b[3]+' · '+b[0]+':00 a '+(b[0]+b[1])+':00</small></div>':'<div class="bk fr" style="top:'+top+'px;height:'+h+'px">Libre · '+b[0]+':00</div>';}).join("");
+ let hr="";for(let h=14;h<=19;h++)hr+='<div class="hr" style="top:'+((h-14)*44)+'px">'+h+'</div>';
+ return '<div class="ag"><div class="hd2"><b>Jueves 3 de diciembre</b><small>'+d.n+' · '+n+' '+d.t+'s</small></div><div class="dy"><div>L<b>30</b></div><div>M<b>1</b></div><div>M<b>2</b></div><div class="on2" style="background:'+d.c+'">J<b>3</b></div><div>V<b>4</b></div><div>S<b>5</b></div></div><div class="gr">'+hr+bl+'</div><div class="nw">+ Nuevo '+d.t+'</div></div>';
+},
+7:d=>'<div class="ag"><div class="hd2"><b>Pedidos de hoy</b><small>'+d.n+' · '+d.cupo+'</small></div>'+d.ped.map(p=>'<div class="pdr"><div class="pda" style="background:'+d.c+'">'+p[0].charAt(0)+'</div><div class="pdt"><b>'+p[0]+'</b><small>'+p[1]+'</small></div><span class="pdc">'+p[2]+'</span></div>').join("")+'<div class="nw">+ Nuevo '+d.t+'</div></div>',
+8:d=>{
+ const it=items(d).slice(0,4);
+ return '<div class="cw"><div class="cwh"><b>'+d.n+'</b><span>Catálogo</span></div><div class="cwg">'+it.map((p,k)=>'<div class="cwt"><div class="cwi" style="background:'+d.c+';filter:brightness('+(1.1-k*.15)+')">'+p[0].charAt(0)+'</div><b>'+p[0]+'</b><span>'+p[1]+'</span><em>Pedir</em></div>').join("")+'</div><div class="cwb">Pedir por WhatsApp</div>'+(d.stk?'<div class="cwa"><small>ALERTA DE STOCK</small>'+d.stk+'</div>':'')+'</div>';
+},
+9:d=>chat(d.n,"en línea",wm("out",d.sn[0],"11:20",'<div class="pay"><small>'+d.sn[2]+'</small><b>'+d.sn[1]+'</b><span>Pagar ahora</span></div>')+wm("in","Listo, ya pagué!","11:26")+wm("out","Recibido! Tu "+d.t+" está confirmado.","11:27")),
+10:d=>'<div class="fc"><div class="t1"><div class="av2" style="background:'+d.c+'">'+d.fc[0]+'</div><div><b>'+d.fc[1]+'</b><small>'+d.fc[2]+'</small></div></div><div class="tgs">'+d.fc[3].map(t=>'<span>'+t+'</span>').join("")+'</div>'+d.fc[4].map(k=>'<div class="kv"><span>'+k[0]+'</span>'+k[1]+'</div>').join("")+'</div><div style="height:10px"></div>'+chat(d.n,"",wm("out",d.rea,"16:00"),false),
+11:d=>chat(d.n,"Asistente virtual · responde 24 h",wm("in",d.as[0],"22:15")+wm("out",d.as[1],"22:15")+'<div class="wtag">Respondido por el asistente</div>'+wm("in",d.as[2],"22:16")+wm("out",d.as[3],"22:16"))
+};
+Object.keys(RB).forEach(r=>{const d=RB[r];DET[r]={neg:d.n,L:d.ln.map(id=>{const T=TPL[id];return {l:LN[id],q:fillT(T.q,d),p:fillT(T.p,d),s:T.s.map(x=>fillT(x,d)),r:T.r.map(x=>fillT(x,d)),v:()=>G[id](d,r)};})};});
+function phone(x,neg){return '<div class="shot"><div class="tg2">EJEMPLO · NEGOCIO INVENTADO</div>'+(x.v?x.v():VIEW[x.l]())+'</div>';}
+let lastFocus=null;
+function openL(r,i){
+ const d=DET[r],x=d.L[i];
+ const msg=wa("Hola Conurbia! Me interesa la línea “"+x.l+"” para mi negocio: "+r+".");
+ let h='<div class="md" role="dialog" aria-modal="true" aria-label="'+x.l+'"><button type="button" class="mx" id="mx" aria-label="Cerrar">&times;</button>';
+ h+='<div class="mh"><div class="eb">'+r.toUpperCase()+' · LÍNEA</div><h2>'+x.l+'</h2></div><div class="mb"><div>';
+ h+='<div class="sec"><h4>EL PROBLEMA</h4><p>'+x.p+'</p></div>';
+ h+='<div class="sec"><h4>CÓMO LO ARMAMOS</h4>'+x.s.map((t,k)=>'<div class="st"><i>'+(k+1)+'</i><span>'+t+'</span></div>').join("")+'</div>';
+ h+='<div class="sec"><h4>QUÉ TE LLEVÁS</h4><ul class="ck">'+x.r.map(t=>'<li>'+t+'</li>').join("")+'</ul></div></div>';
+ h+=phone(x,d.neg)+'</div>';
+ h+='<div class="mf"><div class="chips">'+MODOS.map((m,k)=>'<span class="chip"><b>'+m+'</b> '+PRECIOS[k]+'</span>').join("")+'</div><a class="btn btn-green" href="'+msg+'">Quiero esta línea</a></div></div>';
+ const ov=document.getElementById("ov");ov.innerHTML=h;ov.classList.add("on");document.body.style.overflow="hidden";
+ lastFocus=document.activeElement;document.getElementById("mx").focus();
+ document.getElementById("mx").onclick=closeL;
+}
+function closeL(){const ov=document.getElementById("ov");ov.classList.remove("on");ov.innerHTML="";document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
+function drawDest(){
+ let h="";
+ RUBROS.forEach(r=>{
+  const d=DET[r];
+  const msg=wa("Hola Conurbia! Quiero ver cómo queda en mi rubro: "+r+".");
+  h+='<details class="rb"><summary><span>'+r+'</span><span class="cnt">'+(d?d.L.length+" líneas":"")+'</span></summary><div class="rbody">';
+  if(d){
+   h+='<div class="rintro"><span>Tocá una línea para ver cómo queda en tu negocio. Los ejemplos usan un negocio inventado.</span><a class="btn btn-green" href="'+msg+'">Quiero esto para mi negocio</a></div>';
+   d.L.forEach((x,i)=>{h+='<button type="button" class="lrow" data-r="'+r+'" data-i="'+i+'"><span><b>'+x.l+'</b><span class="q">'+x.q+'</span></span><span class="go">Ver cómo queda &rsaquo;</span></button>';});
+  }else{
+   h+='<div class="rintro"><span>Contanos cómo trabajás y te mostramos cómo quedaría tu negocio con cada línea.</span><a class="btn btn-green" href="'+msg+'">Consultar por este rubro</a></div>';
+  }
+  h+='</div></details>';
+ });
+ const dl=document.getElementById("dlist");dl.innerHTML=h;
+ dl.querySelectorAll(".lrow").forEach(b=>b.onclick=()=>openL(b.dataset.r,+b.dataset.i));
+}
+document.getElementById("ov").onclick=e=>{if(e.target.id==="ov")closeL();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeL();});
+drawDest();
+draw();
+document.getElementById("navwsp").href=wa("Hola Conurbia!");
+document.getElementById("largawsp").href=wa("Hola Conurbia! Tengo un proyecto propio que quiero armar a medida con ustedes.");
+update();
+const TRK="https://conurbia-clicks.newbiegnu.workers.dev";
+function trk(e,x){try{x=x||{};x.e=e;x.p=location.pathname;navigator.sendBeacon(TRK,JSON.stringify(x));}catch(_){}}
+document.addEventListener("click",ev=>{
+ const a=ev.target.closest("a,button");if(!a)return;
+ const href=a.getAttribute("href")||"";
+ if(href.indexOf("wa.me")>-1){const m=decodeURIComponent(href.split("text=")[1]||"");trk("wsp",{l:a.id||a.textContent.trim().slice(0,40),m:m.slice(0,70)});}
+ else if(a.id==="pagar")trk("pagar",{m:sel.b!==null?MODOS[sel.b]:"",l:sel.l!==null?LINEAS[sel.l]:""});
+ else if(a.classList.contains("lrow"))trk("ver_linea",{l:a.dataset.i,r:a.dataset.r});
+ else if(a.classList.contains("cell"))trk("elige_modo",{l:LINEAS[+a.dataset.l],m:MODOS[+a.dataset.b]});
+},true);
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b5ab4150f8714e3f942f9906b219b7f7"}'></script>
+</body>
+</html>
