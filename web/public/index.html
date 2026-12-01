@@ -241,21 +241,17 @@ details.rb[open] summary::after{content:"\2212"}
 .ticket .r{font-size:16px}
 .tbtns,.tbtns .btn{width:100%;text-align:center}
 }
-.appsb{margin:8px 0 40px;border-radius:22px;padding:32px 36px;background:linear-gradient(120deg,#2a1d4a 0%,#4b2f8a 55%,#B58CFF 140%);border:1px solid #5a3fa0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:0 10px 40px rgba(181,140,255,.18)}
-.appsb .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d9c6ff;font-weight:600}
-.appsb h2{font-size:32px;margin:6px 0 8px}
-.appsb p{margin:0;color:#e6dcff;max-width:560px}
-.appsb .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.appsb .chips span{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:13px}
-.appsb .btn{background:#fff;color:#2a1d4a;font-size:16px;padding:15px 24px}
-@media(max-width:900px){.appsb{padding:24px}.appsb h2{font-size:26px}.appsb .btn{width:100%;text-align:center}}
+.appsb{display:flex;justify-content:center;padding:10px 16px;background:linear-gradient(90deg,#2a1d4a,#4b2f8a,#2a1d4a);font-size:13px;color:#e6dcff;text-align:center}
+.appsb b{color:#fff;font-weight:600}
+.appsb:hover b{text-decoration:underline}
 </style>
 </head>
 <body>
+<a class="appsb" id="apps" href="https://apps.conurbia.ar">Apps personalizadas a tus necesidades · <b>Ver las apps →</b></a>
 <div class="wrap">
 <nav>
 <div class="logo">conurbia<span>.ar</span></div>
-<div class="navlinks"><a href="#tablero">Líneas</a><a href="#apps">Apps</a><a href="#larga">A tu medida</a><a class="btn btn-ghost" id="navwsp" href="#">WhatsApp</a></div>
+<div class="navlinks"><a href="#tablero">Líneas</a><a href="https://apps.conurbia.ar">Apps</a><a href="#larga">A tu medida</a><a class="btn btn-ghost" id="navwsp" href="#">WhatsApp</a></div>
 </nav>
 <header class="hero">
 <div>
@@ -264,11 +260,6 @@ details.rb[open] summary::after{content:"\2212"}
 </div>
 <p class="lead">Decinos a dónde vas y te llevamos. Elegí tu línea, cómo querés viajar y tu destino.</p>
 </header>
-
-<section class="appsb" id="apps">
-<div><div class="k">Nuevo · apps.conurbia.ar</div><h2>Apps personalizadas a tus necesidades</h2><p>Herramientas simples hechas a medida. Gratis, sin anuncios y sin cuentas. Probalas ahora desde el celu.</p><div class="chips"><span>Gurises</span><span>Mangiamo</span><span>Nappy</span><span>Tranquera</span><span>Ecos</span><span>Consultorio</span></div></div>
-<a class="btn" href="https://apps.conurbia.ar" id="verapps">Ver las apps →</a>
-</section>
 
 <p class="hint">Deslizá la tabla para ver todas las columnas.</p>
 <section class="scroll" id="tablero"><div class="grid" id="grid"></div></section>
