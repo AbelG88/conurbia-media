@@ -270,37 +270,39 @@ details.rb[open] summary::after{content:"\2212"}
 .ci .kd.vd{background:#0d2a1a;color:#3DDC84}
 .ci .btn{align-self:flex-start;padding:10px 16px;font-size:14px;margin-top:4px}
 .md.gen .mb{grid-template-columns:1fr}
+.mt{font-family:'Space Grotesk',sans-serif;font-size:22px;margin:32px 0 14px}
+.ci .pr{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
+.ci .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav>
 <div class="logo">conurbia<span>.ar</span></div>
-<div class="navlinks"><a href="#categorias">Categorías</a><a href="#tablero">Líneas</a><a href="#categorias">Apps</a><a href="#larga">A tu medida</a><a href="/verde/">Verde</a><a class="btn btn-ghost" id="navwsp" href="#">WhatsApp</a></div>
+<div class="navlinks"><a href="#apps">Apps</a><a href="#categorias">Servicios</a><a href="#larga">A tu medida</a><a href="/verde/">Verde</a><a class="btn btn-ghost" id="navwsp" href="#">WhatsApp</a></div>
 </nav>
 <header class="hero">
 <div>
 <div class="eyebrow">Agencia de IA para tu negocio</div>
 <h1>Subite al bondi de la IA</h1>
 </div>
-<p class="lead">Decinos a dónde vas y te llevamos. Elegí tu línea, cómo querés viajar y tu destino.</p>
+<p class="lead">Decinos a dónde vas y te llevamos. Mirá las apps listas, elegí un servicio y cómo querés viajar.</p>
 </header>
 
-<section class="cats" id="categorias">
-<h2>¿Qué necesitás?</h2>
-<p class="sub">Elegí una categoría y mirá lo que tenemos disponible. Las apps ya funcionan: abrilas y probalas desde el celu.</p>
-<div class="ctabs" id="ctabs" role="tablist"></div>
-<div class="cgrid" id="cgrid"></div>
+<section class="cats" id="apps">
+<h2>Apps listas para usar</h2>
+<p class="sub">Funcionan desde el celu y no dependen de tu rubro. Abrilas y probalas.</p>
+<div class="cgrid" id="agrid"></div>
 </section>
 
-<h2 class="th">Precios por línea</h2>
-<p class="hint">Deslizá la tabla para ver todas las columnas.</p>
-<section class="scroll" id="tablero"><div class="grid" id="grid"></div></section>
-
-<div class="ticket">
-<div><div class="t">TU BOLETO</div><div class="r" id="resumen">Falta elegir una línea, cómo viajar y tu destino</div></div>
-<div class="tbtns"><a class="btn btn-ghost" id="pagar" href="#" target="_blank" rel="noopener" role="button" style="display:none">Pagar ahora</a><a class="btn btn-off" id="pedir" href="#" role="button">Pedir mi boleto por WhatsApp</a></div>
-</div>
+<section class="cats" id="categorias">
+<h2>Servicios por categoría</h2>
+<p class="sub">Elegí una categoría y mirá qué hacemos. Al final elegís cómo querés viajar.</p>
+<div class="ctabs" id="ctabs" role="tablist"></div>
+<div class="cgrid" id="cgrid"></div>
+<h3 class="mt">¿Cómo querés viajar?</h3>
+<div class="cgrid" id="modes"></div>
+</section>
 
 <section class="dest" id="destinos">
 <h2>Mirá cómo queda en tu rubro</h2>
@@ -342,31 +344,7 @@ const LINEAS = [
 ];
 const RUBROS = ["Peluquería","Uñas","Barbería","Estética y depilación","Kiosco","Almacén de barrio","Verdulería","Carnicería","Panadería y pastelería","Rotisería y viandas","Local de ropa","Librería y papelería","Ferretería","Gomería y taller","Lavadero de autos","Veterinaria y pet shop","Gimnasio y estudios","Plomero, electricista y oficios","Remisería","Fletes y mudanzas"].sort((a,b)=>a.localeCompare(b,"es"));
 const MCORTO=["Vos mismo (guía)","Con nosotros (asesoría)","Por vos (llave en mano)"];
-const sel={l:null,b:null,r:null};
 const wa=t=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t);
-function draw(){
- let h='<div class="hd"><div>LÍNEA</div><div>VOS MISMO<small>(GUÍA)</small></div><div>CON NOSOTROS<small>(ASESORÍA)</small></div><div>POR VOS<small>(LLAVE EN MANO)</small></div><div>DESTINOS<small>(TU RUBRO)</small></div></div>';
- LINEAS.forEach((x,i)=>{
-  h+='<div class="row'+(sel.l===i?' act':'')+'"><div class="nm">'+x+'</div>';
-  PRECIOS.forEach((p,k)=>{h+='<button type="button" class="cell" data-l="'+i+'" data-b="'+k+'" aria-pressed="'+(sel.l===i&&sel.b===k)+'" aria-label="'+x+', '+MODOS[k]+', '+p+'"><span class="ml">'+MCORTO[k]+'</span>'+p+'</button>';});
-  h+='<select class="sel" data-l="'+i+'" aria-label="Destino para '+x+'"><option value="">Elegí tu rubro</option>'+RUBROS.map((r,k)=>'<option value="'+k+'"'+(sel.r===k?' selected':'')+'>'+r+'</option>').join("")+'</select></div>';
- });
- const g=document.getElementById("grid"); g.innerHTML=h;
- g.querySelectorAll(".cell").forEach(c=>c.onclick=()=>{sel.l=+c.dataset.l;sel.b=+c.dataset.b;draw();update();});
- g.querySelectorAll(".sel").forEach(s=>s.onchange=()=>{sel.l=+s.dataset.l;sel.r=s.value===""?null:+s.value;draw();update();});
-}
-function update(){
- const p=[],f=[];
- if(sel.l!==null)p.push("Línea "+LINEAS[sel.l]);else f.push("una línea");
- if(sel.b!==null)p.push(MODOS[sel.b]+" ("+PRECIOS[sel.b]+")");else f.push("cómo viajar");
- if(sel.r!==null)p.push("Destino "+RUBROS[sel.r]);else f.push("tu destino");
- const ok=f.length===0, btn=document.getElementById("pedir");
- document.getElementById("resumen").textContent=ok?p.join(" · "):(p.length?p.join(" · ")+" · ":"")+"Falta elegir "+f.join(", ");
- btn.className="btn "+(ok?"btn-green":"btn-off");
- const pg=document.getElementById("pagar");const pl=(ok&&sel.b!==null)?PAGO[sel.b]:null;pg.style.display=pl?"inline-block":"none";if(pl)pg.href=pl;
- btn.href=ok?wa("Hola Conurbia! Quiero subirme al bondi. "+p.join(". ")+"."):"#tablero";
-}
-
 const DET={
 "Peluquería":{neg:"Peluquería Lola",L:[
 {l:"Respuestas para WhatsApp",q:"Contestás consultas y pedidos de turno sin cortar el trabajo.",
@@ -726,20 +704,21 @@ const APPS=[
  {n:"Profe",d:"Para profes de fútbol infantil: 120 ejercicios, 24 sesiones armadas y 40 charlas de valores.",u:"https://abelg88.github.io/Profe/"}
 ];
 const CATS=[
- {n:"Aplicaciones para negocios",apps:[0,1,2,3],ln:[6,7,9,10]},
+ {n:"Agenda, pedidos y clientes",ln:[6,7,9,10]},
  {n:"Automatizaciones para WhatsApp",ln:[1,2,5,11]},
- {n:"Ventas, catálogo y redes",ln:[3,8,4]},
- {n:"Línea Verde",verde:1}
+ {n:"Ventas, catálogo y redes",ln:[3,8,4]}
 ];
 let cat=0;
 function drawCats(){
+ document.getElementById("agrid").innerHTML=APPS.map(a=>'<div class="ci"><span class="kd app">APP DISPONIBLE</span><h3>'+a.n+'</h3><p>'+a.d+'</p><a class="btn btn-green"'+(a.id?' id="'+a.id+'"':'')+' href="'+a.u+'" target="_blank" rel="noopener">'+(a.b||"Abrir la app")+'</a></div>').join("");
  document.getElementById("ctabs").innerHTML=CATS.map((c,k)=>'<button type="button" class="ctab" role="tab" data-k="'+k+'" aria-selected="'+(k===cat)+'">'+c.n+'</button>').join("");
  const c=CATS[cat];let h="";
- (c.apps||[]).forEach(i=>{const a=APPS[i];h+='<div class="ci"><span class="kd app">APP DISPONIBLE</span><h3>'+a.n+'</h3><p>'+a.d+'</p><a class="btn btn-green"'+(a.id?' id="'+a.id+'"':'')+' href="'+a.u+'" target="_blank" rel="noopener">'+(a.b||"Abrir la app")+'</a></div>';});
- (c.ln||[]).forEach(id=>{h+='<div class="ci"><span class="kd srv">SERVICIO</span><h3>'+LN[id]+'</h3><p>'+fillT(TPL[id].q,GEN)+'</p><button type="button" class="btn btn-ghost cline" data-id="'+id+'">Ver detalle y precios</button></div>';});
- if(c.verde)h+='<div class="ci"><span class="kd vd">CONURBIA VERDE</span><h3>Paneles solares en grupo para pymes</h3><p>Juntamos pymes de zona oeste y norte para que los instaladores compitan por el precio del grupo. Anotarte es gratis.</p><a class="btn btn-green" id="verdelink2" href="/verde/">Ver la Línea Verde</a></div>';
+ c.ln.forEach(id=>{h+='<div class="ci"><span class="kd srv">SERVICIO</span><h3>'+LN[id]+'</h3><p>'+fillT(TPL[id].q,GEN)+'</p><button type="button" class="btn btn-ghost cline" data-id="'+id+'">Ver detalle</button></div>';});
  const g=document.getElementById("cgrid");g.innerHTML=h;
  g.querySelectorAll(".cline").forEach(b=>b.onclick=()=>openG(+b.dataset.id));
+ document.getElementById("modes").innerHTML=MODOS.map((m,k)=>{
+  const msg=wa("Hola Conurbia! Me interesa la categoría “"+c.n+"”, modalidad: "+m+" ("+PRECIOS[k]+").");
+  return '<div class="ci"><span class="kd srv">MODALIDAD</span><h3>'+m+'</h3><div class="pr">'+PRECIOS[k]+'</div><div class="acts"><a class="btn btn-green" data-m="'+k+'" href="'+msg+'" target="_blank" rel="noopener">Pedirla por WhatsApp</a>'+(PAGO[k]?'<a class="btn btn-ghost" data-m="'+k+'" data-pay="1" href="'+PAGO[k]+'" target="_blank" rel="noopener">Pagar ahora</a>':'')+'</div></div>';}).join("");
  document.querySelectorAll(".ctab").forEach(b=>b.onclick=()=>{cat=+b.dataset.k;drawCats();trk("categoria",{l:CATS[cat].n});});
 }
 const GEN={cl:"tu cliente",t:"turno"};
@@ -759,10 +738,8 @@ function openG(id){
 }
 drawDest();
 drawCats();
-draw();
 document.getElementById("navwsp").href=wa("Hola Conurbia!");
 document.getElementById("largawsp").href=wa("Hola Conurbia! Tengo un proyecto propio que quiero armar a medida con ustedes.");
-update();
 const TRK="https://conurbia-clicks.newbiegnu.workers.dev";
 function trk(e,x){try{x=x||{};x.e=e;x.p=location.pathname;navigator.sendBeacon(TRK,JSON.stringify(x));}catch(_){}}
 document.addEventListener("click",ev=>{
@@ -773,9 +750,8 @@ document.addEventListener("click",ev=>{
  else if(a.id==="verdelink"||a.id==="verdelink2")trk("verde",{l:a.id});
  else if(a.id==="demolink2")trk("demo",{l:"categorias"});
  else if(a.closest&&a.closest("#cgrid")&&a.target==="_blank")trk("app",{l:a.textContent.trim().slice(0,40),u:href});
- else if(a.id==="pagar")trk("pagar",{m:sel.b!==null?MODOS[sel.b]:"",l:sel.l!==null?LINEAS[sel.l]:""});
+ else if(a.dataset.pay)trk("pagar",{m:MODOS[+a.dataset.m],l:CATS[cat].n});
  else if(a.classList.contains("lrow"))trk("ver_linea",{l:a.dataset.i,r:a.dataset.r});
- else if(a.classList.contains("cell"))trk("elige_modo",{l:LINEAS[+a.dataset.l],m:MODOS[+a.dataset.b]});
 },true);
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b5ab4150f8714e3f942f9906b219b7f7"}'></script>
