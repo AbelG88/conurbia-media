@@ -253,14 +253,30 @@ details.rb[open] summary::after{content:"\2212"}
 .verde p{margin:8px 0 0;max-width:600px;color:var(--muted)}
 .verde .btn{background:#3DDC84;color:#06210f;border:0}
 @media(max-width:900px){.verde{padding:24px}}
+.cats{margin:8px 0 48px}
+.cats h2,.th{font-size:28px}
+.th{margin:0 0 12px}
+.cats .sub{color:var(--muted);margin:8px 0 20px}
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.ctab{font:inherit;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid #3A3A3F;background:none;color:var(--text);cursor:pointer}
+.ctab[aria-selected="true"]{background:var(--violet);border-color:var(--violet);color:#0B0B0C}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.ci{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;color:var(--text);text-align:left;font:inherit}
+.ci h3{font-size:19px;margin:0}
+.ci p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.ci .kd{font-size:12px;font-weight:600;letter-spacing:.06em;align-self:flex-start;border-radius:999px;padding:3px 10px}
+.ci .kd.app{background:#12331F;color:#7BE3A5}
+.ci .kd.srv{border:1px solid #3a2f55;color:var(--violet)}
+.ci .kd.vd{background:#0d2a1a;color:#3DDC84}
+.ci .btn{align-self:flex-start;padding:10px 16px;font-size:14px;margin-top:4px}
+.md.gen .mb{grid-template-columns:1fr}
 </style>
 </head>
 <body>
-<a class="appsb" id="apps" href="https://apps.conurbia.ar">Apps personalizadas a tus necesidades · <b>Ver las apps →</b></a>
 <div class="wrap">
 <nav>
 <div class="logo">conurbia<span>.ar</span></div>
-<div class="navlinks"><a href="#tablero">Líneas</a><a href="https://apps.conurbia.ar">Apps</a><a href="#larga">A tu medida</a><a href="/verde/">Verde</a><a class="btn btn-ghost" id="navwsp" href="#">WhatsApp</a></div>
+<div class="navlinks"><a href="#categorias">Categorías</a><a href="#tablero">Líneas</a><a href="#categorias">Apps</a><a href="#larga">A tu medida</a><a href="/verde/">Verde</a><a class="btn btn-ghost" id="navwsp" href="#">WhatsApp</a></div>
 </nav>
 <header class="hero">
 <div>
@@ -270,6 +286,14 @@ details.rb[open] summary::after{content:"\2212"}
 <p class="lead">Decinos a dónde vas y te llevamos. Elegí tu línea, cómo querés viajar y tu destino.</p>
 </header>
 
+<section class="cats" id="categorias">
+<h2>¿Qué necesitás?</h2>
+<p class="sub">Elegí una categoría y mirá lo que tenemos disponible. Las apps ya funcionan: abrilas y probalas desde el celu.</p>
+<div class="ctabs" id="ctabs" role="tablist"></div>
+<div class="cgrid" id="cgrid"></div>
+</section>
+
+<h2 class="th">Precios por línea</h2>
 <p class="hint">Deslizá la tabla para ver todas las columnas.</p>
 <section class="scroll" id="tablero"><div class="grid" id="grid"></div></section>
 
@@ -316,7 +340,7 @@ const LINEAS = [
  "Pedidos y cupos","Catálogo web, stock y costos","Seña y cobros",
  "Fichas y reactivación de clientes","Asistente y automatizaciones con IA"
 ];
-const RUBROS = ["Peluquería","Uñas","Barbería","Estética y depilación","Kiosco","Almacén de barrio","Verdulería","Carnicería","Panadería y pastelería","Rotisería y viandas","Local de ropa","Librería y papelería","Ferretería","Gomería y taller","Lavadero de autos","Veterinaria y pet shop","Gimnasio y estudios","Plomero, electricista y oficios","Remisería","Fletes y mudanzas"];
+const RUBROS = ["Peluquería","Uñas","Barbería","Estética y depilación","Kiosco","Almacén de barrio","Verdulería","Carnicería","Panadería y pastelería","Rotisería y viandas","Local de ropa","Librería y papelería","Ferretería","Gomería y taller","Lavadero de autos","Veterinaria y pet shop","Gimnasio y estudios","Plomero, electricista y oficios","Remisería","Fletes y mudanzas"].sort((a,b)=>a.localeCompare(b,"es"));
 const MCORTO=["Vos mismo (guía)","Con nosotros (asesoría)","Por vos (llave en mano)"];
 const sel={l:null,b:null,r:null};
 const wa=t=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t);
@@ -695,7 +719,46 @@ function drawDest(){
 }
 document.getElementById("ov").onclick=e=>{if(e.target.id==="ov")closeL();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeL();});
+const APPS=[
+ {n:"App a medida para tu negocio",d:"Turnos, clientes, precios, pedidos y cobros en una sola app para el celu. Elegí tu rubro y probala 15 días.",u:"https://demo.conurbia.ar",b:"Probar la demo",id:"demolink2"},
+ {n:"Consultorio",d:"Para terapeutas y profesionales independientes: turnos, pagos, deudas y recordatorios por WhatsApp.",u:"https://abelg88.github.io/PsicoApp/"},
+ {n:"Remarco",d:"Cargás el costo en dólares y te da el precio en pesos con el dólar MEP del día y tu margen. Con copia de seguridad.",u:"https://abelg88.github.io/remarco-app/"},
+ {n:"Profe",d:"Para profes de fútbol infantil: 120 ejercicios, 24 sesiones armadas y 40 charlas de valores.",u:"https://abelg88.github.io/Profe/"}
+];
+const CATS=[
+ {n:"Aplicaciones para negocios",apps:[0,1,2,3],ln:[6,7,9,10]},
+ {n:"Automatizaciones para WhatsApp",ln:[1,2,5,11]},
+ {n:"Ventas, catálogo y redes",ln:[3,8,4]},
+ {n:"Línea Verde",verde:1}
+];
+let cat=0;
+function drawCats(){
+ document.getElementById("ctabs").innerHTML=CATS.map((c,k)=>'<button type="button" class="ctab" role="tab" data-k="'+k+'" aria-selected="'+(k===cat)+'">'+c.n+'</button>').join("");
+ const c=CATS[cat];let h="";
+ (c.apps||[]).forEach(i=>{const a=APPS[i];h+='<div class="ci"><span class="kd app">APP DISPONIBLE</span><h3>'+a.n+'</h3><p>'+a.d+'</p><a class="btn btn-green"'+(a.id?' id="'+a.id+'"':'')+' href="'+a.u+'" target="_blank" rel="noopener">'+(a.b||"Abrir la app")+'</a></div>';});
+ (c.ln||[]).forEach(id=>{h+='<div class="ci"><span class="kd srv">SERVICIO</span><h3>'+LN[id]+'</h3><p>'+fillT(TPL[id].q,GEN)+'</p><button type="button" class="btn btn-ghost cline" data-id="'+id+'">Ver detalle y precios</button></div>';});
+ if(c.verde)h+='<div class="ci"><span class="kd vd">CONURBIA VERDE</span><h3>Paneles solares en grupo para pymes</h3><p>Juntamos pymes de zona oeste y norte para que los instaladores compitan por el precio del grupo. Anotarte es gratis.</p><a class="btn btn-green" id="verdelink2" href="/verde/">Ver la Línea Verde</a></div>';
+ const g=document.getElementById("cgrid");g.innerHTML=h;
+ g.querySelectorAll(".cline").forEach(b=>b.onclick=()=>openG(+b.dataset.id));
+ document.querySelectorAll(".ctab").forEach(b=>b.onclick=()=>{cat=+b.dataset.k;drawCats();trk("categoria",{l:CATS[cat].n});});
+}
+const GEN={cl:"tu cliente",t:"turno"};
+function openG(id){
+ const T=TPL[id],l=LN[id],msg=wa("Hola Conurbia! Me interesa la línea “"+l+"”.");
+ let h='<div class="md gen" role="dialog" aria-modal="true" aria-label="'+l+'"><button type="button" class="mx" id="mx" aria-label="Cerrar">&times;</button>';
+ h+='<div class="mh"><div class="eb">SERVICIO · '+CATS[cat].n.toUpperCase()+'</div><h2>'+l+'</h2></div><div class="mb"><div>';
+ h+='<div class="sec"><h4>EL PROBLEMA</h4><p>'+fillT(T.p,GEN)+'</p></div>';
+ h+='<div class="sec"><h4>CÓMO LO ARMAMOS</h4>'+T.s.map((t,k)=>'<div class="st"><i>'+(k+1)+'</i><span>'+fillT(t,GEN)+'</span></div>').join("")+'</div>';
+ h+='<div class="sec"><h4>QUÉ TE LLEVÁS</h4><ul class="ck">'+T.r.map(t=>'<li>'+fillT(t,GEN)+'</li>').join("")+'</ul></div>';
+ h+='<p style="color:var(--muted);font-size:14px">Para ver un ejemplo en tu negocio, abrí tu rubro en “Mirá cómo queda en tu rubro”.</p></div></div>';
+ h+='<div class="mf"><div class="chips">'+MODOS.map((m,k)=>'<span class="chip"><b>'+m+'</b> '+PRECIOS[k]+'</span>').join("")+'</div><a class="btn btn-green" href="'+msg+'">Quiero esta línea</a></div></div>';
+ const ov=document.getElementById("ov");ov.innerHTML=h;ov.classList.add("on");document.body.style.overflow="hidden";
+ lastFocus=document.activeElement;document.getElementById("mx").focus();
+ document.getElementById("mx").onclick=closeL;
+ trk("ver_servicio",{l:l});
+}
 drawDest();
+drawCats();
 draw();
 document.getElementById("navwsp").href=wa("Hola Conurbia!");
 document.getElementById("largawsp").href=wa("Hola Conurbia! Tengo un proyecto propio que quiero armar a medida con ustedes.");
@@ -707,7 +770,9 @@ document.addEventListener("click",ev=>{
  const href=a.getAttribute("href")||"";
  if(href.indexOf("wa.me")>-1){const m=decodeURIComponent(href.split("text=")[1]||"");trk("wsp",{l:a.id||a.textContent.trim().slice(0,40),m:m.slice(0,70)});}
  else if(a.id==="demolink")trk("demo",{l:"demo"});
- else if(a.id==="verdelink")trk("verde",{l:"verde"});
+ else if(a.id==="verdelink"||a.id==="verdelink2")trk("verde",{l:a.id});
+ else if(a.id==="demolink2")trk("demo",{l:"categorias"});
+ else if(a.closest&&a.closest("#cgrid")&&a.target==="_blank")trk("app",{l:a.textContent.trim().slice(0,40),u:href});
  else if(a.id==="pagar")trk("pagar",{m:sel.b!==null?MODOS[sel.b]:"",l:sel.l!==null?LINEAS[sel.l]:""});
  else if(a.classList.contains("lrow"))trk("ver_linea",{l:a.dataset.i,r:a.dataset.r});
  else if(a.classList.contains("cell"))trk("elige_modo",{l:LINEAS[+a.dataset.l],m:MODOS[+a.dataset.b]});
